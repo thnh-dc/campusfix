@@ -16,10 +16,10 @@ Nhóm 4
 3. Truy cập `http://localhost/phpmyadmin`, Import trực tiếp tệp `database/database.sql` (gồm 17 bảng chuẩn hóa và dữ liệu mẫu).
 4. Truy cập hệ thống tại: `http://localhost/campusfix2.0/index.php`.
 
-## 3. Tài khoản mẫu kiểm thử (Mật khẩu chung: `123456`)
-- **Sinh viên:** `sinhvien` / `123456`
-- **Giảng viên:** `giangvien` / `123456`
-- **Nhân viên tiếp nhận:** `tiepnhan` / `123456`
-- **Nhân viên xử lý sự cố:** `xuly` / `123456`
-- **Nhân viên an ninh:** `anninh` / `123456`
-- **Quản trị viên:** `admin` / `123456`
+## 3. Tài khoản mẫu kiểm thử (Mật khẩu chung: `password`)
+- **Sinh viên:** `sinhvien` / `password`
+- **Giảng viên:** `giangvien` / `password`
+- **Nhân viên tiếp nhận:** `tiepnhan` / `password`
+- **Nhân viên xử lý sự cố:** `xuly` / `password`
+- **Nhân viên an ninh:** `anninh` / `password`
+- **Quản trị viên:** `admin` / `password`
