@@ -38,9 +38,15 @@ require __DIR__ . '/../layouts/header.php';
     <button type="button" class="ctrl-btn" id="btn-zoom-out" title="Thu nhỏ (-)">－</button>
     <div class="ctrl-sep"></div>
     <button type="button" class="ctrl-btn ctrl-text" id="btn-view-mode" title="Chuyển góc nhìn 2D / 3D">2D</button>
-    <button type="button" class="ctrl-btn" id="btn-toggle-labels" title="Ẩn / Hiện nhãn tòa nhà">🏷️</button>
-    <button type="button" class="ctrl-btn" id="btn-auto-rotate" title="Tự động xoay 360°">↻</button>
-    <button type="button" class="ctrl-btn" id="btn-reset-view" title="Đặt lại góc nhìn mặc định (phím 0)">⟲</button>
+    <button type="button" class="ctrl-btn" id="btn-toggle-labels" title="Ẩn / Hiện nhãn tòa nhà" aria-label="Ẩn / Hiện nhãn tòa nhà">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+    </button>
+    <button type="button" class="ctrl-btn" id="btn-auto-rotate" title="Tự động xoay 360°" aria-label="Tự động xoay 360°">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+    </button>
+    <button type="button" class="ctrl-btn" id="btn-reset-view" title="Đặt lại góc nhìn mặc định (phím 0)" aria-label="Đặt lại góc nhìn mặc định">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+    </button>
   </div>
 
   <!-- HUD Trực tuyến & Hướng dẫn góc dưới trái -->
@@ -48,12 +54,12 @@ require __DIR__ . '/../layouts/header.php';
     <div class="map-live-stats">
       <span class="live-dot"></span>
       <span><b id="hud-stat-total">0</b> <?= $userRole === 'NV_SU_CO' ? 'nhiệm vụ sự cố' : ($userRole === 'NV_AN_NINH' ? 'nhiệm vụ camera' : 'phiếu đang xử lý') ?></span>
-      <span style="opacity:.4">|</span>
+      <span style="opacity:.35">|</span>
       <span><b id="hud-stat-zones">0</b> khu vực liên quan</span>
     </div>
     <div class="map-controls-help">
-      🖱️ Cuộn: <b>Thu phóng</b> · Kéo trái: <b>Xoay 3D</b> · Kéo phải: <b>Di chuyển</b> · Nhấp tòa nhà:
-      <b><?= $isStaffRole ? 'Xem nhanh phản ánh &amp; đi tới xử lý' : 'Chọn phòng &amp; gửi yêu cầu' ?></b>
+      Cuộn: <b>Thu phóng</b> · Kéo trái: <b>Xoay 3D</b> · Kéo phải: <b>Di chuyển</b> · Nhấp tòa nhà:
+      <b><?= $isStaffRole ? 'Xem nhanh phản ánh &amp; xử lý' : 'Chọn phòng &amp; gửi yêu cầu' ?></b>
     </div>
   </div>
 
@@ -63,9 +69,18 @@ require __DIR__ . '/../layouts/header.php';
     <button type="button" class="preset-btn" data-preset="tower" title="Bay tới Tòa nhà 15T">Tòa 15T</button>
     <button type="button" class="preset-btn" data-preset="gate" title="Bay tới Cổng chính QNU">Cổng QNU</button>
     <div class="preset-sep"></div>
-    <button type="button" class="preset-btn active" data-theme="day" title="Ánh sáng ban ngày">☀️ Sáng</button>
-    <button type="button" class="preset-btn" data-theme="sunset" title="Ánh sáng hoàng hôn">🌇 Chiều</button>
-    <button type="button" class="preset-btn" data-theme="night" title="Chế độ ban đêm có đèn">🌙 Đêm</button>
+    <button type="button" class="preset-btn preset-icon active" data-theme="day" title="Ánh sáng ban ngày">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      <span>Sáng</span>
+    </button>
+    <button type="button" class="preset-btn preset-icon" data-theme="sunset" title="Ánh sáng hoàng hôn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>
+      <span>Chiều</span>
+    </button>
+    <button type="button" class="preset-btn preset-icon" data-theme="night" title="Chế độ ban đêm có đèn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <span>Đêm</span>
+    </button>
   </div>
 </section>
 

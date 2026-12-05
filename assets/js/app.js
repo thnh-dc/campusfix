@@ -72,52 +72,55 @@ function initThreeMap() {
   /* ---------- Sky Dome Gradient (Sáng / Hoàng hôn / Đêm) ---------- */
   const skyThemes = {
     day: {
-      top: 0x38bdf8,
-      horizon: 0xe0f2fe,
-      fog: 0xdbeafe,
-      fogDensity: 0.000085,
-      hemiSky: 0xf0f9ff,
-      hemiGround: 0x86efac,
-      hemiInt: 0.78,
-      sunColor: 0xfffbeb,
-      sunInt: 1.05,
-      sunPos: [1050, 1750, 1150],
-      fillColor: 0x93c5fd,
-      fillInt: 0.35,
+      top: 0x4b89c8,
+      horizon: 0xe6eff6,
+      fog: 0xe4edf5,
+      fogDensity: 0.000075,
+      hemiSky: 0xf4f8fc,
+      hemiGround: 0xbab6ad,
+      hemiInt: 0.72,
+      sunColor: 0xfff7e8,
+      sunInt: 1.15,
+      sunPos: [1150, 1850, 1100],
+      fillColor: 0xbad4f5,
+      fillInt: 0.34,
       winGlow: 0.0,
-      lampGlow: 0.0
+      lampGlow: 0.0,
+      lampPool: 0.0
     },
     sunset: {
-      top: 0x312e81,
-      horizon: 0xfdba74,
-      fog: 0xfed7aa,
-      fogDensity: 0.00011,
-      hemiSky: 0xfed7aa,
-      hemiGround: 0x475569,
-      hemiInt: 0.62,
-      sunColor: 0xff8c42,
-      sunInt: 1.15,
-      sunPos: [-1600, 620, 950],
-      fillColor: 0x818cf8,
-      fillInt: 0.32,
-      winGlow: 0.45,
-      lampGlow: 0.65
+      top: 0x262b4d,
+      horizon: 0xe8a87c,
+      fog: 0xe5b899,
+      fogDensity: 0.000095,
+      hemiSky: 0xf6c29b,
+      hemiGround: 0x4b5563,
+      hemiInt: 0.58,
+      sunColor: 0xff9a5a,
+      sunInt: 1.25,
+      sunPos: [-1650, 560, 980],
+      fillColor: 0x7c8cc4,
+      fillInt: 0.3,
+      winGlow: 0.55,
+      lampGlow: 0.75,
+      lampPool: 0.28
     },
     night: {
-      top: 0x020617,
-      horizon: 0x1e293b,
-      fog: 0x0f172a,
-      fogDensity: 0.00013,
-      hemiSky: 0x334155,
-      hemiGround: 0x0f172a,
-      hemiInt: 0.42,
-      sunColor: 0x93c5fd,
-      sunInt: 0.45,
+      top: 0x050a14,
+      horizon: 0x162238,
+      fog: 0x0d1526,
+      fogDensity: 0.000115,
+      hemiSky: 0x2c3e5e,
+      hemiGround: 0x090e1a,
+      hemiInt: 0.45,
+      sunColor: 0x8fb4e8,
+      sunInt: 0.48,
       sunPos: [900, 1400, -1000],
-      fillColor: 0x38bdf8,
-      fillInt: 0.25,
-      winGlow: 1.15,
-      lampGlow: 1.35
+      fillColor: 0x3b6ca8,
+      fillInt: 0.24,
+      winGlow: 1.25,
+      lampGlow: 1.45,
+      lampPool: 0.52
     }
   };
 
@@ -172,7 +175,8 @@ function initThreeMap() {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.06;
+  renderer.toneMappingExposure = 1.02;
+  const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
   container.innerHTML = '';
   container.appendChild(renderer.domElement);
 
@@ -207,71 +211,197 @@ function initThreeMap() {
   dirLight.shadow.camera.right = shadowExtent;
   dirLight.shadow.camera.top = shadowExtent;
   dirLight.shadow.camera.bottom = -shadowExtent;
-  dirLight.shadow.bias = -0.00045;
+  dirLight.shadow.bias = -0.0004;
+  dirLight.shadow.radius = 2.5;
   scene.add(dirLight);
 
   const fillLight = new THREE.DirectionalLight(skyThemes.day.fillColor, skyThemes.day.fillInt);
   fillLight.position.set(-1100, 800, -1000);
   scene.add(fillLight);
 
-  /* ---------- Cảnh quan khuôn viên (Đất, Cỏ, Quảng trường, Đường, Vỉa hè) ---------- */
+  /* ---------- Cảnh quan khuôn viên & Bối cảnh đô thị xung quanh ---------- */
   const envGroup = new THREE.Group();
   scene.add(envGroup);
 
-  // Vùng đệm đô thị xung quanh trường
-  const outerGround = new THREE.Mesh(
-    new THREE.PlaneGeometry(24000, 24000),
-    new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.95, metalness: 0.0 })
-  );
-  outerGround.rotation.x = -Math.PI / 2;
-  outerGround.position.y = -2;
-  outerGround.receiveShadow = true;
-  envGroup.add(outerGround);
-
-  // Bệ khuôn viên trường Đại học Quy Nhơn (cỏ xanh dịu mắt)
   function createGrassTexture() {
     const c = document.createElement('canvas');
-    c.width = 256; c.height = 256;
+    c.width = 512; c.height = 512;
     const g = c.getContext('2d');
-    g.fillStyle = '#cbe4c1';
-    g.fillRect(0, 0, 256, 256);
-    g.fillStyle = 'rgba(134, 189, 120, 0.22)';
-    for (let i = 0; i < 420; i++) {
-      g.fillRect((i * 53) % 256, (i * 97) % 256, 4, 4);
+    g.fillStyle = '#aebfa6';
+    g.fillRect(0, 0, 512, 512);
+    // Dải cắt cỏ nhẹ nhàng, tự nhiên
+    for (let s = 0; s < 8; s++) {
+      g.fillStyle = s % 2 === 0 ? 'rgba(255,255,255,0.03)' : 'rgba(30,45,25,0.035)';
+      g.fillRect(s * 64, 0, 64, 512);
+    }
+    // Hạt đất & cỏ hữu cơ
+    for (let i = 0; i < 2400; i++) {
+      const x = (i * 137 + (i % 13) * 19) % 512;
+      const y = (i * 223 + (i % 17) * 11) % 512;
+      g.fillStyle = i % 3 === 0 ? 'rgba(72, 99, 66, 0.14)' : 'rgba(220, 232, 210, 0.12)';
+      g.fillRect(x, y, 2, 2);
     }
     const tex = new THREE.CanvasTexture(c);
     tex.wrapS = THREE.RepeatWrapping;
     tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(16, 10);
+    tex.repeat.set(14, 9);
+    tex.anisotropy = maxAniso;
     tex.encoding = THREE.sRGBEncoding;
     return tex;
   }
 
+  function createAsphaltTexture() {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 256;
+    const g = c.getContext('2d');
+    g.fillStyle = '#3d4551';
+    g.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 1800; i++) {
+      const x = (i * 73) % 256;
+      const y = (i * 149) % 256;
+      g.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.045)' : 'rgba(15,23,42,0.12)';
+      g.fillRect(x, y, 1.5, 1.5);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(18, 2);
+    tex.anisotropy = maxAniso;
+    tex.encoding = THREE.sRGBEncoding;
+    return tex;
+  }
+
+  function createPlazaTexture() {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 256;
+    const g = c.getContext('2d');
+    g.fillStyle = '#dddad2';
+    g.fillRect(0, 0, 256, 256);
+    g.strokeStyle = 'rgba(100, 116, 139, 0.16)';
+    g.lineWidth = 1;
+    const step = 32;
+    for (let i = 0; i <= 256; i += step) {
+      g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 256); g.stroke();
+      g.beginPath(); g.moveTo(0, i); g.lineTo(256, i); g.stroke();
+    }
+    for (let x = 0; x < 256; x += step) {
+      for (let y = 0; y < 256; y += step) {
+        if (((x + y) / step) % 3 === 0) {
+          g.fillStyle = 'rgba(255,255,255,0.08)';
+          g.fillRect(x + 1, y + 1, step - 2, step - 2);
+        }
+      }
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(6, 4);
+    tex.anisotropy = maxAniso;
+    tex.encoding = THREE.sRGBEncoding;
+    return tex;
+  }
+
+  function createContactShadowTexture() {
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 128;
+    const g = c.getContext('2d');
+    const grad = g.createRadialGradient(64, 64, 10, 64, 64, 62);
+    grad.addColorStop(0, 'rgba(15, 23, 42, 0.34)');
+    grad.addColorStop(0.65, 'rgba(15, 23, 42, 0.14)');
+    grad.addColorStop(1, 'rgba(15, 23, 42, 0.0)');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 128, 128);
+    const tex = new THREE.CanvasTexture(c);
+    return tex;
+  }
+
+  function createLightPoolTexture() {
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 128;
+    const g = c.getContext('2d');
+    const grad = g.createRadialGradient(64, 64, 2, 64, 64, 62);
+    grad.addColorStop(0, 'rgba(253, 224, 71, 0.85)');
+    grad.addColorStop(0.45, 'rgba(250, 204, 21, 0.32)');
+    grad.addColorStop(1, 'rgba(250, 204, 21, 0.0)');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 128, 128);
+    return new THREE.CanvasTexture(c);
+  }
+
+  const contactShadowTex = createContactShadowTexture();
+  const lightPoolTex = createLightPoolTexture();
+
+  // Vùng đệm đô thị xung quanh trường
+  const outerGround = new THREE.Mesh(
+    new THREE.PlaneGeometry(24000, 24000),
+    new THREE.MeshStandardMaterial({ color: 0xdbe1e8, roughness: 0.96, metalness: 0.0 })
+  );
+  outerGround.rotation.x = -Math.PI / 2;
+  outerGround.position.y = -3.5;
+  outerGround.receiveShadow = true;
+  envGroup.add(outerGround);
+
+  // Đại lộ An Dương Vương phía trước cổng trường + các khối phố mờ xung quanh (Context Massing)
+  const frontAvenue = new THREE.Mesh(
+    new THREE.BoxGeometry(MAP_W + 2400, 1.5, 130),
+    new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.9 })
+  );
+  frontAvenue.position.set(0, -2.5, MAP_D / 2 + 125);
+  frontAvenue.receiveShadow = true;
+  envGroup.add(frontAvenue);
+
+  const cityBlockMat = new THREE.MeshStandardMaterial({
+    color: 0xcbd5e1,
+    roughness: 0.92,
+    metalness: 0.02,
+    transparent: true,
+    opacity: 0.52
+  });
+  const contextBlocks = [
+    [-1620, -480, 260, 180, 55], [-1620, 120, 240, 320, 72], [-1580, 620, 280, 210, 48],
+    [1640, -440, 270, 220, 64],  [1660, 160, 250, 290, 82],  [1620, 610, 260, 200, 52],
+    [-920, -1040, 360, 220, 58], [-220, -1060, 420, 210, 75], [540, -1040, 340, 220, 62], [1160, -1060, 320, 200, 48],
+    [-980, 1080, 320, 190, 54],  [-260, 1100, 380, 180, 68], [520, 1090, 350, 190, 60],  [1180, 1080, 300, 180, 46]
+  ];
+  contextBlocks.forEach(([cx, cz, w, d, h]) => {
+    const blk = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), cityBlockMat);
+    blk.position.set(cx, h / 2 - 3, cz);
+    blk.receiveShadow = true;
+    envGroup.add(blk);
+  });
+
+  // Bệ khuôn viên trường Đại học Quy Nhơn
   const campusBase = new THREE.Mesh(
-    new THREE.BoxGeometry(MAP_W + 90, 6, MAP_D + 90),
-    new THREE.MeshStandardMaterial({ map: createGrassTexture(), roughness: 0.92, metalness: 0.0 })
+    new THREE.BoxGeometry(MAP_W + 96, 6, MAP_D + 96),
+    new THREE.MeshStandardMaterial({ map: createGrassTexture(), roughness: 0.94, metalness: 0.0 })
   );
   campusBase.position.set(0, -2.5, 0);
   campusBase.receiveShadow = true;
   envGroup.add(campusBase);
 
-  // Đường viền tường rào khuôn viên
-  const wallMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.7 });
-  const wallH = 12, wallT = 6;
-  const northWall = new THREE.Mesh(new THREE.BoxGeometry(MAP_W + 96, wallH, wallT), wallMat);
-  northWall.position.set(0, wallH / 2, -(MAP_D + 90) / 2);
-  const westWall = new THREE.Mesh(new THREE.BoxGeometry(wallT, wallH, MAP_D + 96), wallMat);
-  westWall.position.set(-(MAP_W + 90) / 2, wallH / 2, 0);
+  // Tường rào kiến trúc khuôn viên (Chân đá + Trụ rào)
+  const wallBaseMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.85 });
+  const wallRailMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5, metalness: 0.4 });
+  const wallH = 10, wallT = 6;
+  const northWall = new THREE.Mesh(new THREE.BoxGeometry(MAP_W + 100, wallH, wallT), wallBaseMat);
+  northWall.position.set(0, wallH / 2 - 1, -(MAP_D + 96) / 2);
+  const westWall = new THREE.Mesh(new THREE.BoxGeometry(wallT, wallH, MAP_D + 100), wallBaseMat);
+  westWall.position.set(-(MAP_W + 96) / 2, wallH / 2 - 1, 0);
   const eastWall = westWall.clone();
-  eastWall.position.x = (MAP_W + 90) / 2;
+  eastWall.position.x = (MAP_W + 96) / 2;
   [northWall, westWall, eastWall].forEach(w => { w.castShadow = true; w.receiveShadow = true; envGroup.add(w); });
 
-  // Quảng trường & sân lát gạch
+  const northRail = new THREE.Mesh(new THREE.BoxGeometry(MAP_W + 100, 3, 2), wallRailMat);
+  northRail.position.set(0, wallH + 1, -(MAP_D + 96) / 2);
+  envGroup.add(northRail);
+
+  // Quảng trường & sân lát đá kiến trúc
+  const plazaTex = createPlazaTexture();
   if (typeof CAMPUS_PLAZAS !== 'undefined') {
     CAMPUS_PLAZAS.forEach(([px, py, pw, ph, col]) => {
       const plaza = new THREE.Mesh(
-        new THREE.BoxGeometry(pw, 2.2, ph),
-        new THREE.MeshStandardMaterial({ color: new THREE.Color(col), roughness: 0.85, metalness: 0.04 })
+        new THREE.BoxGeometry(pw, 2.4, ph),
+        new THREE.MeshStandardMaterial({ map: plazaTex, color: new THREE.Color(col), roughness: 0.88, metalness: 0.02 })
       );
       plaza.position.set(px + pw / 2 - MAP_W / 2, 1.3, py + ph / 2 - MAP_D / 2);
       plaza.receiveShadow = true;
@@ -286,7 +416,7 @@ function initThreeMap() {
       const cz = ct.y + ct.h / 2 - MAP_D / 2;
       const base = new THREE.Mesh(
         new THREE.BoxGeometry(ct.w + 16, 2.2, ct.h + 16),
-        new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.85 })
+        new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.88 })
       );
       base.position.set(cx, 1.1, cz);
       base.receiveShadow = true;
@@ -294,34 +424,34 @@ function initThreeMap() {
 
       const surface = new THREE.Mesh(
         new THREE.BoxGeometry(ct.w, 2.5, ct.h),
-        new THREE.MeshStandardMaterial({ color: new THREE.Color(ct.color), roughness: 0.78 })
+        new THREE.MeshStandardMaterial({ color: new THREE.Color(ct.color), roughness: 0.84 })
       );
       surface.position.set(cx, 1.4, cz);
       surface.receiveShadow = true;
       envGroup.add(surface);
 
-      const lineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-      const midLine = new THREE.Mesh(new THREE.BoxGeometry(3, 2.8, ct.h - 14), lineMat);
+      const lineMat = new THREE.MeshBasicMaterial({ color: 0xf1f5f9, transparent: true, opacity: 0.85 });
+      const midLine = new THREE.Mesh(new THREE.BoxGeometry(2.5, 2.7, ct.h - 14), lineMat);
       midLine.position.set(cx, 1.5, cz);
       envGroup.add(midLine);
 
-      const centerRing = new THREE.Mesh(new THREE.RingGeometry(18, 21, 24), lineMat);
+      const centerRing = new THREE.Mesh(new THREE.RingGeometry(18, 20.5, 28), lineMat);
       centerRing.rotation.x = -Math.PI / 2;
-      centerRing.position.set(cx, 2.95, cz);
+      centerRing.position.set(cx, 2.9, cz);
       envGroup.add(centerRing);
     });
   }
 
-  // Đường nội bộ nhựa xám đậm + vỉa hè + vạch kẻ đường đứt nét
-  const sidewalkMat = new THREE.MeshStandardMaterial({ color: 0xdbe2ea, roughness: 0.88 });
-  const roadMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.82, metalness: 0.05 });
-  const dashMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
+  // Đường nội bộ nhựa đường thật + vỉa hè đá + vạch kẻ đường
+  const sidewalkMat = new THREE.MeshStandardMaterial({ color: 0xd5d8de, roughness: 0.9 });
+  const roadMat = new THREE.MeshStandardMaterial({ map: createAsphaltTexture(), roughness: 0.88, metalness: 0.04 });
+  const dashMat = new THREE.MeshBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.82 });
 
   CAMPUS_ROADS.forEach(([rx, ry, rw, rh]) => {
     const cx = rx + rw / 2 - MAP_W / 2;
     const cz = ry + rh / 2 - MAP_D / 2;
 
-    const sidewalk = new THREE.Mesh(new THREE.BoxGeometry(rw + 10, 1.8, rh + 10), sidewalkMat);
+    const sidewalk = new THREE.Mesh(new THREE.BoxGeometry(rw + 12, 1.8, rh + 12), sidewalkMat);
     sidewalk.position.set(cx, 0.9, cz);
     sidewalk.receiveShadow = true;
     envGroup.add(sidewalk);
@@ -333,13 +463,13 @@ function initThreeMap() {
 
     const isHoriz = rw > rh;
     const len = isHoriz ? rw : rh;
-    const dashLen = 22, gap = 22;
-    for (let pos = -len / 2 + 24; pos < len / 2 - 24; pos += dashLen + gap) {
+    const dashLen = 20, gap = 24;
+    for (let pos = -len / 2 + 26; pos < len / 2 - 26; pos += dashLen + gap) {
       const dash = new THREE.Mesh(
-        new THREE.BoxGeometry(isHoriz ? dashLen : 2.6, 2.6, isHoriz ? 2.6 : dashLen),
+        new THREE.BoxGeometry(isHoriz ? dashLen : 2.2, 2.55, isHoriz ? 2.2 : dashLen),
         dashMat
       );
-      dash.position.set(isHoriz ? cx + pos : cx, 1.4, isHoriz ? cz : cz + pos);
+      dash.position.set(isHoriz ? cx + pos : cx, 1.38, isHoriz ? cz : cz + pos);
       envGroup.add(dash);
     }
   });
@@ -351,112 +481,142 @@ function initThreeMap() {
       const cz = y - MAP_D / 2;
       for (let i = -2; i <= 2; i++) {
         const stripe = new THREE.Mesh(
-          new THREE.BoxGeometry(horiz ? 4.5 : 18, 2.7, horiz ? 18 : 4.5),
+          new THREE.BoxGeometry(horiz ? 4.2 : 18, 2.65, horiz ? 18 : 4.2),
           dashMat
         );
-        stripe.position.set(cx + (horiz ? i * 7 : 0), 1.45, cz + (horiz ? 0 : i * 7));
+        stripe.position.set(cx + (horiz ? i * 7.2 : 0), 1.42, cz + (horiz ? 0 : i * 7.2));
         envGroup.add(stripe);
       }
     });
   }
 
-  // Điểm nhấn quảng trường trung tâm: Đài phun nước & Cột cờ Tổ quốc QNU
+  // Điểm nhấn quảng trường trung tâm: Đài phun nước đá & Cột cờ Tổ quốc QNU
   const plazaX = 1280 - MAP_W / 2;
   const plazaZ = 960 - MAP_D / 2;
 
   const fountainRim = new THREE.Mesh(
-    new THREE.CylinderGeometry(36, 39, 8, 28),
-    new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.6 })
+    new THREE.CylinderGeometry(36, 40, 7, 32),
+    new THREE.MeshStandardMaterial({ color: 0xe2e0d8, roughness: 0.72 })
   );
-  fountainRim.position.set(plazaX + 75, 5, plazaZ + 12);
+  fountainRim.position.set(plazaX + 75, 4.8, plazaZ + 12);
   fountainRim.castShadow = true;
   fountainRim.receiveShadow = true;
   envGroup.add(fountainRim);
 
   const fountainWater = new THREE.Mesh(
-    new THREE.CylinderGeometry(31, 31, 6, 24),
-    new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.15, metalness: 0.35 })
+    new THREE.CylinderGeometry(31, 31, 5.5, 28),
+    new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.12, metalness: 0.45, transparent: true, opacity: 0.88 })
   );
-  fountainWater.position.set(plazaX + 75, 6.6, plazaZ + 12);
+  fountainWater.position.set(plazaX + 75, 6.4, plazaZ + 12);
   envGroup.add(fountainWater);
+
+  const fountainCenter = new THREE.Mesh(
+    new THREE.CylinderGeometry(5, 8, 12, 16),
+    new THREE.MeshStandardMaterial({ color: 0xd6d3cb, roughness: 0.65 })
+  );
+  fountainCenter.position.set(plazaX + 75, 11, plazaZ + 12);
+  fountainCenter.castShadow = true;
+  envGroup.add(fountainCenter);
 
   const flagBase = new THREE.Mesh(
     new THREE.CylinderGeometry(12, 16, 10, 8),
-    new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.5 })
+    new THREE.MeshStandardMaterial({ color: 0xd6d3cb, roughness: 0.65 })
   );
   flagBase.position.set(plazaX - 82, 6, plazaZ + 12);
   flagBase.castShadow = true;
   envGroup.add(flagBase);
 
   const flagPole = new THREE.Mesh(
-    new THREE.CylinderGeometry(1.4, 2.2, 115, 8),
-    new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.7, roughness: 0.25 })
+    new THREE.CylinderGeometry(1.3, 2.2, 118, 10),
+    new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.78, roughness: 0.22 })
   );
-  flagPole.position.set(plazaX - 82, 66, plazaZ + 12);
+  flagPole.position.set(plazaX - 82, 67, plazaZ + 12);
   flagPole.castShadow = true;
   envGroup.add(flagPole);
 
   const flagCloth = new THREE.Mesh(
-    new THREE.BoxGeometry(26, 16, 1.2),
-    new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.65 })
+    new THREE.BoxGeometry(26, 16, 1.0),
+    new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.72 })
   );
-  flagCloth.position.set(plazaX - 69, 113, plazaZ + 12);
+  flagCloth.position.set(plazaX - 69, 115, plazaZ + 12);
   flagCloth.castShadow = true;
   envGroup.add(flagCloth);
 
-  /* ---------- Cây xanh 3D tự nhiên (Tán tròn nhiều lớp + Tán tháp) ---------- */
-  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6b4423, roughness: 0.9 });
+  /* ---------- Cây xanh 3D tự nhiên (Tán đa cụm hữu cơ + Bóng gốc) ---------- */
+  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x5c4033, roughness: 0.92 });
   const foliageMats = [
-    new THREE.MeshStandardMaterial({ color: 0x2f855a, roughness: 0.82 }),
-    new THREE.MeshStandardMaterial({ color: 0x38a169, roughness: 0.82 }),
-    new THREE.MeshStandardMaterial({ color: 0x48bb78, roughness: 0.80 })
+    new THREE.MeshStandardMaterial({ color: 0x3b6647, roughness: 0.88 }),
+    new THREE.MeshStandardMaterial({ color: 0x487852, roughness: 0.88 }),
+    new THREE.MeshStandardMaterial({ color: 0x55875c, roughness: 0.86 }),
+    new THREE.MeshStandardMaterial({ color: 0x2f5439, roughness: 0.90 })
   ];
-  const trunkGeo = new THREE.CylinderGeometry(3, 4.8, 18, 7);
-  const sphereCrownGeo = new THREE.DodecahedronGeometry(16, 1);
-  const coneCrownGeo = new THREE.ConeGeometry(14, 34, 8);
+  const trunkGeo = new THREE.CylinderGeometry(2.4, 4.2, 20, 7);
+  const clusterGeo = new THREE.IcosahedronGeometry(13, 1);
+  const treeShadowMat = new THREE.MeshBasicMaterial({
+    map: contactShadowTex,
+    transparent: true,
+    opacity: 0.65,
+    depthWrite: false
+  });
+  const treeShadowGeo = new THREE.PlaneGeometry(42, 42);
 
   CAMPUS_TREES.forEach(([tx, ty], idx) => {
     const tree = new THREE.Group();
+
+    const groundShadow = new THREE.Mesh(treeShadowGeo, treeShadowMat);
+    groundShadow.rotation.x = -Math.PI / 2;
+    groundShadow.position.y = 0.6;
+    tree.add(groundShadow);
+
     const trunk = new THREE.Mesh(trunkGeo, trunkMat);
-    trunk.position.y = 9;
+    trunk.position.y = 10;
     trunk.castShadow = true;
     tree.add(trunk);
 
-    const mat = foliageMats[idx % foliageMats.length];
-    if (idx % 3 === 0) {
-      const c1 = new THREE.Mesh(coneCrownGeo, mat);
-      c1.position.y = 29;
-      c1.castShadow = true;
-      tree.add(c1);
-    } else {
-      const c1 = new THREE.Mesh(sphereCrownGeo, mat);
-      c1.position.y = 26;
-      c1.castShadow = true;
-      const c2 = new THREE.Mesh(sphereCrownGeo, foliageMats[(idx + 1) % foliageMats.length]);
-      c2.scale.setScalar(0.68);
-      c2.position.set(7, 31, 4);
-      c2.castShadow = true;
-      tree.add(c1, c2);
-    }
+    const cOffsets = [
+      [0, 27, 0, 1.08],
+      [-7, 23, 5, 0.78],
+      [7, 24, -4, 0.82],
+      [2, 33, 2, 0.72]
+    ];
+    cOffsets.forEach(([ox, oy, oz, sc], ci) => {
+      const c = new THREE.Mesh(clusterGeo, foliageMats[(idx + ci) % foliageMats.length]);
+      c.position.set(ox, oy, oz);
+      c.scale.set(sc * 1.05, sc * 0.86, sc);
+      c.rotation.y = (idx * 0.9 + ci * 1.4);
+      c.castShadow = true;
+      c.receiveShadow = true;
+      tree.add(c);
+    });
 
-    const scale = 0.84 + (idx % 4) * 0.12;
+    const scale = 0.82 + (idx % 5) * 0.11;
     tree.scale.setScalar(scale);
     tree.position.set(tx - MAP_W / 2, 1, ty - MAP_D / 2);
     envGroup.add(tree);
   });
 
-  /* ---------- Đèn đường chiếu sáng ban đêm ---------- */
+  /* ---------- Đèn đường chiếu sáng ban đêm + Vùng sáng mặt đất ---------- */
   const lampBulbMats = [];
-  const poleMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.65, roughness: 0.35 });
-  const poleGeo = new THREE.CylinderGeometry(1.4, 2.2, 42, 6);
-  const bulbGeo = new THREE.SphereGeometry(3.4, 8, 8);
+  const lampPoolMats = [];
+  const poleMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6, roughness: 0.4 });
+  const poleGeo = new THREE.CylinderGeometry(1.2, 2.0, 42, 6);
+  const bulbGeo = new THREE.SphereGeometry(3.0, 8, 8);
   const sharedLampBulbMat = new THREE.MeshStandardMaterial({
-    color: 0xfef08a,
-    emissive: 0xfacc15,
+    color: 0xfef3c7,
+    emissive: 0xfbbf24,
     emissiveIntensity: 0.0,
-    roughness: 0.2
+    roughness: 0.25
   });
   lampBulbMats.push(sharedLampBulbMat);
+
+  const sharedLampPoolMat = new THREE.MeshBasicMaterial({
+    map: lightPoolTex,
+    transparent: true,
+    opacity: 0.0,
+    depthWrite: false
+  });
+  lampPoolMats.push(sharedLampPoolMat);
+  const poolGeo = new THREE.PlaneGeometry(86, 86);
 
   if (typeof CAMPUS_LAMPS !== 'undefined') {
     CAMPUS_LAMPS.forEach(([lx, ly]) => {
@@ -466,7 +626,10 @@ function initThreeMap() {
       pole.castShadow = true;
       const bulb = new THREE.Mesh(bulbGeo, sharedLampBulbMat);
       bulb.position.y = 43;
-      lamp.add(pole, bulb);
+      const pool = new THREE.Mesh(poolGeo, sharedLampPoolMat);
+      pool.rotation.x = -Math.PI / 2;
+      pool.position.y = 2.6;
+      lamp.add(pole, bulb, pool);
       lamp.position.set(lx - MAP_W / 2, 1, ly - MAP_D / 2);
       envGroup.add(lamp);
     });
@@ -480,7 +643,7 @@ function initThreeMap() {
 
     const t = ZONE_TYPES[typeKey];
     const cw = 256;
-    const ch = Math.max(128, Math.min(1024, floors * 44));
+    const ch = Math.max(128, Math.min(1024, floors * 48));
 
     const dayCanvas = document.createElement('canvas');
     dayCanvas.width = cw; dayCanvas.height = ch;
@@ -492,58 +655,75 @@ function initThreeMap() {
     nctx.fillStyle = '#000000';
     nctx.fillRect(0, 0, cw, ch);
 
-    // Nền tường kiến trúc
-    ctx.fillStyle = arch === 'tower' ? '#dbeafe' : t.wall;
+    // Nền tường bê tông / đá kiến trúc có độ biến thiên nhẹ
+    ctx.fillStyle = arch === 'tower' ? '#cfd8e3' : t.wall;
     ctx.fillRect(0, 0, cw, ch);
+
+    // Mạch vữa / tấm ốp kiến trúc dọc mờ
+    ctx.strokeStyle = 'rgba(15, 23, 42, 0.045)';
+    ctx.lineWidth = 1;
+    for (let sx = 32; sx < cw; sx += 32) {
+      ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, ch); ctx.stroke();
+    }
 
     const rowH = ch / floors;
     const cols = arch === 'tower' ? 6 : (arch === 'library' ? 5 : 4);
-    const padX = arch === 'tower' ? 12 : 16;
+    const padX = arch === 'tower' ? 10 : 14;
     const slotW = (cw - padX * 2) / cols;
 
     for (let f = 0; f < floors; f++) {
       const y = f * rowH;
       const isGround = (f === floors - 1);
 
-      // Dải phân tầng kiến trúc
-      ctx.fillStyle = arch === 'tower' ? '#1e3a8a' : t.accent;
-      ctx.globalAlpha = arch === 'tower' ? 0.25 : 0.22;
-      ctx.fillRect(0, y, cw, Math.max(3, rowH * 0.14));
-      ctx.globalAlpha = 1;
+      // Dải phân tầng / dầm bê tông kiến trúc
+      ctx.fillStyle = arch === 'tower' ? '#334155' : 'rgba(15, 23, 42, 0.09)';
+      ctx.fillRect(0, y, cw, Math.max(2.5, rowH * 0.12));
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+      ctx.fillRect(0, y + Math.max(2.5, rowH * 0.12), cw, 1.5);
 
-      // Vẽ cửa sổ từng tầng
+      // Tầng trệt có sảnh tối màu tạo chân đế vững chắc
+      if (isGround) {
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.08)';
+        ctx.fillRect(0, y + 3, cw, rowH - 3);
+      }
+
+      // Vẽ cửa sổ từng tầng với khung nhôm & kính phản xạ thực tế
       for (let c = 0; c < cols; c++) {
-        const winW = slotW * (arch === 'tower' || arch === 'lab' ? 0.72 : 0.58);
-        const winH = rowH * (isGround ? 0.62 : 0.52);
+        const winW = slotW * (arch === 'tower' || arch === 'lab' ? 0.74 : 0.60);
+        const winH = rowH * (isGround ? 0.64 : 0.54);
         const wx = padX + c * slotW + (slotW - winW) / 2;
-        const wy = y + rowH * (isGround ? 0.26 : 0.28);
+        const wy = y + rowH * (isGround ? 0.24 : 0.26);
 
-        // Khung cửa sổ
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.18)';
+        // Bóng hốc cửa sổ (Recess shadow)
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.24)';
         ctx.fillRect(wx - 2, wy - 2, winW + 4, winH + 4);
 
-        // Kính cửa sổ với gradient phản chiếu bầu trời
+        // Kính kiến trúc tối màu phản chiếu bầu trời dịu
         const grad = ctx.createLinearGradient(wx, wy, wx, wy + winH);
         if (arch === 'tower' || arch === 'library') {
-          grad.addColorStop(0, '#0284c7');
-          grad.addColorStop(0.55, '#38bdf8');
-          grad.addColorStop(1, '#1e3a8a');
+          grad.addColorStop(0, '#1e3a5f');
+          grad.addColorStop(0.55, '#3b5b82');
+          grad.addColorStop(1, '#0f172a');
         } else {
-          grad.addColorStop(0, t.window);
-          grad.addColorStop(1, '#60a5fa');
+          grad.addColorStop(0, '#1e293b');
+          grad.addColorStop(0.6, '#334155');
+          grad.addColorStop(1, '#475569');
         }
         ctx.fillStyle = grad;
         ctx.fillRect(wx, wy, winW, winH);
 
-        // Ánh sáng chéo trên kính
-        ctx.fillStyle = 'rgba(255,255,255,0.22)';
-        ctx.fillRect(wx + 2, wy + 2, winW * 0.32, winH - 4);
+        // Thanh đố kính (Mullion) & độ bóng tinh tế
+        ctx.fillStyle = 'rgba(226, 232, 240, 0.16)';
+        ctx.fillRect(wx + winW * 0.48, wy, 1.5, winH);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.10)';
+        ctx.fillRect(wx + 1, wy + 1, winW * 0.28, winH - 2);
 
-        // Đèn ban đêm (tỉ lệ sáng tự nhiên giả ngẫu nhiên theo vị trí)
-        const lit = ((f * 7 + c * 13 + floors) % 5) !== 0;
+        // Đèn ban đêm (tỉ lệ sáng tự nhiên, ánh sáng ấm dịu)
+        const hash = (f * 11 + c * 17 + floors * 3) % 7;
+        const lit = isGround ? (hash % 2 === 0) : (hash < 4);
         if (lit) {
-          nctx.fillStyle = ((f + c) % 3 === 0) ? '#fde68a' : '#fef3c7';
-          nctx.fillRect(wx + 1, wy + 1, winW - 2, winH - 2);
+          nctx.fillStyle = hash === 0 ? '#fed7aa' : (hash === 1 ? '#fef08a' : '#fde68a');
+          nctx.fillRect(wx + 1.5, wy + 1.5, winW - 3, winH - 3);
         }
       }
     }
@@ -551,11 +731,13 @@ function initThreeMap() {
     const mapTex = new THREE.CanvasTexture(dayCanvas);
     mapTex.wrapS = THREE.RepeatWrapping;
     mapTex.wrapT = THREE.ClampToEdgeWrapping;
+    mapTex.anisotropy = maxAniso;
     mapTex.encoding = THREE.sRGBEncoding;
 
     const emissiveTex = new THREE.CanvasTexture(nightCanvas);
     emissiveTex.wrapS = THREE.RepeatWrapping;
     emissiveTex.wrapT = THREE.ClampToEdgeWrapping;
+    emissiveTex.anisotropy = maxAniso;
     emissiveTex.encoding = THREE.sRGBEncoding;
 
     const result = { mapTex, emissiveTex };
@@ -563,7 +745,7 @@ function initThreeMap() {
     return result;
   }
 
-  /* ---------- Dựng các tòa nhà 3D chuyên nghiệp từ ZONES ---------- */
+  /* ---------- Dựng các tòa nhà 3D kiến trúc từ ZONES ---------- */
   const buildingRecords = new Map();
   const pickableMeshes = [];
   const facadeMaterials = [];
@@ -581,11 +763,11 @@ function initThreeMap() {
     const wallMat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
       map: mapTex,
-      emissive: 0xffe49e,
+      emissive: 0xffd584,
       emissiveMap: emissiveTex,
       emissiveIntensity: 0.0,
-      roughness: z.arch === 'tower' || z.arch === 'library' ? 0.28 : 0.55,
-      metalness: z.arch === 'tower' ? 0.32 : 0.08,
+      roughness: z.arch === 'tower' || z.arch === 'library' ? 0.36 : 0.78,
+      metalness: z.arch === 'tower' ? 0.24 : 0.04,
       transparent: true,
       opacity: 1
     });
@@ -593,32 +775,32 @@ function initThreeMap() {
 
     const topMat = new THREE.MeshStandardMaterial({
       color: new THREE.Color(t.top),
-      roughness: 0.65,
-      metalness: 0.06,
+      roughness: 0.82,
+      metalness: 0.04,
       transparent: true,
       opacity: 1
     });
 
     const accentMat = new THREE.MeshStandardMaterial({
       color: new THREE.Color(t.accent),
-      roughness: 0.45,
-      metalness: 0.16,
+      roughness: 0.62,
+      metalness: 0.14,
       transparent: true,
       opacity: 1
     });
 
     const roofMat = new THREE.MeshStandardMaterial({
       color: new THREE.Color(t.roof),
-      roughness: 0.72,
-      metalness: 0.08,
+      roughness: 0.85,
+      metalness: 0.05,
       transparent: true,
       opacity: 1
     });
 
     const edgeMat = new THREE.LineBasicMaterial({
-      color: new THREE.Color(t.stroke),
+      color: 0x0f172a,
       transparent: true,
-      opacity: 0.35
+      opacity: 0.08
     });
 
     const hitMeshes = [];
@@ -644,22 +826,40 @@ function initThreeMap() {
     const bx = b.cx - MAP_W / 2;
     const bz = b.cy - MAP_D / 2;
 
-    if (z.arch === 'parking') {
-      // Nền bê tông có kẻ vạch đậu xe
-      const slab = new THREE.Mesh(new THREE.BoxGeometry(b.w, 4, b.h), topMat);
-      slab.position.set(bx, 2.5, bz);
-      registerMesh(slab, true);
+    // Bóng tiếp xúc (Contact Shadow / AO) giúp tòa nhà bám chắc vào nền đất
+    const aoPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(b.w * 1.18, b.h * 1.18),
+      new THREE.MeshBasicMaterial({ map: contactShadowTex, transparent: true, opacity: 0.72, depthWrite: false })
+    );
+    aoPlane.rotation.x = -Math.PI / 2;
+    aoPlane.position.set(bx, 1.55, bz);
+    group.add(aoPlane);
 
-      // Mái che thép hiện đại
-      const roof = new THREE.Mesh(new THREE.BoxGeometry(b.w - 4, 4.5, b.h - 4), accentMat);
+    if (z.arch === 'parking') {
+      // Nền bê tông nhựa xám
+      const slabMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.9, transparent: true, opacity: 1 });
+      materials.push(slabMat);
+      const slab = new THREE.Mesh(new THREE.BoxGeometry(b.w, 3.6, b.h), slabMat);
+      slab.position.set(bx, 2.3, bz);
+      registerMesh(slab, false);
+
+      // Mái tôn khung thép hiện đại
+      const canopyMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.45, metalness: 0.35, transparent: true, opacity: 1 });
+      materials.push(canopyMat);
+      const roof = new THREE.Mesh(new THREE.BoxGeometry(b.w - 4, 3.5, b.h - 4), canopyMat);
       roof.position.set(bx, h, bz);
       registerMesh(roof, true);
+
+      // Viền dầm thép
+      const trim = new THREE.Mesh(new THREE.BoxGeometry(b.w - 2, 2.2, b.h - 2), accentMat);
+      trim.position.set(bx, h - 2.2, bz);
+      group.add(trim);
 
       // Cột thép đỡ mái
       const colsX = Math.max(2, Math.floor(b.w / 70) + 1);
       const colsZ = Math.max(2, Math.floor(b.h / 95) + 1);
-      const postGeo = new THREE.CylinderGeometry(2.2, 2.2, h - 2, 8);
-      const postMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.5, roughness: 0.4 });
+      const postGeo = new THREE.CylinderGeometry(1.8, 2.0, h - 2, 8);
+      const postMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6, roughness: 0.35 });
       for (let ix = 0; ix < colsX; ix++) {
         for (let iz = 0; iz < colsZ; iz++) {
           const px = b.x + 10 + (colsX > 1 ? (ix / (colsX - 1)) * (b.w - 20) : (b.w - 20) / 2);
@@ -818,13 +1018,12 @@ function initThreeMap() {
 
     scene.add(group);
 
-    // Nhãn HTML nổi bám theo đỉnh tòa nhà
+    // Nhãn HTML nổi tinh gọn theo phong cách bản đồ kiến trúc
     const labelEl = document.createElement('button');
     labelEl.type = 'button';
     labelEl.className = 'zone-label';
-    labelEl.style.borderColor = t.stroke;
     labelEl.setAttribute('aria-label', 'Chọn khu vực ' + z.name.replace(/\n/g, ' '));
-    labelEl.innerHTML = `<span class="lbl-name">${escapeHtml(z.name)}</span>`;
+    labelEl.innerHTML = `<span class="lbl-dot" style="background:${t.stroke}"></span><span class="lbl-name">${escapeHtml(z.name)}</span>`;
     labelEl.addEventListener('click', e => {
       e.stopPropagation();
       openZone(z.id);
@@ -849,9 +1048,9 @@ function initThreeMap() {
 
   /* ---------- Dựng Cổng trường QNU 3D Kiến trúc Hiện đại ---------- */
   const gateRecords = [];
-  const gatePillarMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.45, metalness: 0.1 });
-  const gateBeamMat   = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.35, metalness: 0.25 });
-  const gateLedMat    = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.8 });
+  const gatePillarMat = new THREE.MeshStandardMaterial({ color: 0xeae8e1, roughness: 0.72, metalness: 0.05 });
+  const gateBeamMat   = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.42, metalness: 0.3 });
+  const gateLedMat    = new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xfbbf24, emissiveIntensity: 0.35 });
 
   GATES.forEach(gt => {
     const [gx, gy, gw, gh] = gt.rect;
@@ -908,6 +1107,10 @@ function initThreeMap() {
 
     facadeMaterials.forEach(m => { m.emissiveIntensity = th.winGlow; });
     lampBulbMats.forEach(m => { m.emissiveIntensity = th.lampGlow; });
+    lampPoolMats.forEach(m => { m.opacity = th.lampPool ?? 0; });
+
+    mapWrap.classList.toggle('is-night', themeKey === 'night');
+    mapWrap.classList.toggle('is-sunset', themeKey === 'sunset');
 
     document.querySelectorAll('[data-theme]').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.theme === themeKey);
@@ -1012,8 +1215,8 @@ function initThreeMap() {
         const isHov = id === hoveredZoneId;
         const isAct = currentZone?.id === id;
         rec.labelEl.classList.toggle('hovered', isHov);
-        rec.targetY = isHov ? 10 : (isAct ? 6 : 0);
-        rec.edgeMat.opacity = isHov || isAct ? 0.95 : 0.35;
+        rec.targetY = isHov ? 7 : (isAct ? 5 : 0);
+        rec.edgeMat.opacity = isHov || isAct ? 0.42 : 0.08;
       });
     }
 
@@ -1146,6 +1349,11 @@ function initThreeMap() {
       rec.group.position.y += (rec.targetY - rec.group.position.y) * 0.16;
     });
 
+    // Lá cờ tung bay nhẹ theo gió
+    if (flagCloth) {
+      flagCloth.rotation.y = Math.sin(now * 0.0032) * 0.09;
+    }
+
     // Hiệu ứng sóng Radar 3D cho tòa nhà đang có sự cố
     const wave = (now * 0.0012) % 1;
     pulseRings.forEach(p => {
@@ -1193,15 +1401,15 @@ function initThreeMap() {
       buildingRecords.forEach((rec, id) => {
         const isAct = id === zoneId;
         rec.labelEl.classList.toggle('active', isAct);
-        rec.targetY = isAct ? 8 : 0;
-        rec.edgeMat.opacity = isAct ? 0.95 : 0.35;
+        rec.targetY = isAct ? 5 : 0;
+        rec.edgeMat.opacity = isAct ? 0.42 : 0.08;
       });
     },
     applyFilter: () => {
       buildingRecords.forEach(rec => {
         const isDim = hiddenTypes.has(rec.zone.type);
         rec.materials.forEach(m => { m.opacity = isDim ? 0.14 : 1; });
-        rec.edgeMat.opacity = isDim ? 0.08 : 0.35;
+        rec.edgeMat.opacity = isDim ? 0.03 : 0.08;
       });
     },
     updateBadges: () => {

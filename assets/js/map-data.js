@@ -10,53 +10,53 @@ const CAMPUS_SIZE = { width: 2576, depth: 1426 };
 const ZONE_TYPES = {
   theory: {
     label: 'Các toà nhà lý thuyết',
-    fill: '#dbeafe',
+    fill: '#eff6ff',
     stroke: '#2563eb',
-    top: '#eef4ff',
-    wall: '#f1f5f9',
-    accent: '#2563eb',
-    window: '#1e3a8a',
-    roof: '#cbd5e1'
+    top: '#e8eaee',
+    wall: '#f2f1ec',
+    accent: '#2c4a7c',
+    window: '#1e293b',
+    roof: '#d5d8de'
   },
   practice: {
     label: 'Các toà nhà thực hành',
-    fill: '#dcfce7',
-    stroke: '#16a34a',
-    top: '#ecfdf5',
-    wall: '#eff6f2',
-    accent: '#16a34a',
-    window: '#14532d',
-    roof: '#bbf7d0'
+    fill: '#ecfdf5',
+    stroke: '#059669',
+    top: '#e5e9e7',
+    wall: '#eff1ee',
+    accent: '#2f6b55',
+    window: '#1e293b',
+    roof: '#cfd6d2'
   },
   parking: {
     label: 'Các khu vực trại xe',
-    fill: '#ffedd5',
-    stroke: '#ea580c',
-    top: '#fed7aa',
-    wall: '#fdba74',
-    accent: '#ea580c',
-    window: '#9a3412',
-    roof: '#f97316'
+    fill: '#fff7ed',
+    stroke: '#d97706',
+    top: '#cbd5e1',
+    wall: '#94a3b8',
+    accent: '#475569',
+    window: '#334155',
+    roof: '#64748b'
   },
   dorm: {
     label: 'Khu kí túc xá sinh viên',
-    fill: '#fef3c7',
-    stroke: '#d97706',
-    top: '#fffbeb',
-    wall: '#fef9eb',
-    accent: '#d97706',
-    window: '#78350f',
-    roof: '#fde68a'
+    fill: '#fefce8',
+    stroke: '#b45309',
+    top: '#ebe7df',
+    wall: '#f5f2eb',
+    accent: '#9a6338',
+    window: '#292524',
+    roof: '#dcd6ca'
   },
   other: {
     label: 'Các công trình khác',
-    fill: '#f3e8ff',
-    stroke: '#7c3aed',
-    top: '#f5f3ff',
-    wall: '#f4f3fa',
-    accent: '#7c3aed',
-    window: '#3b0764',
-    roof: '#ddd6fe'
+    fill: '#f5f3ff',
+    stroke: '#6d28d9',
+    top: '#e5e7eb',
+    wall: '#f1f3f5',
+    accent: '#3b4d70',
+    window: '#0f172a',
+    roof: '#cbd5e1'
   }
 };
 
@@ -150,16 +150,16 @@ const CAMPUS_ROADS = [
 
 /* Quảng trường & sân lát gạch [x, y, w, h, color] */
 const CAMPUS_PLAZAS = [
-  [1140, 880, 285, 160, '#e2e8f0'],   // Quảng trường trung tâm trước Tòa 15T
-  [650, 880, 210, 45, '#e2e8f0'],     // Sân trước Hội trường A
-  [1775, 460, 290, 165, '#e6eef5'],   // Sân sinh hoạt giữa KTX & Căn tin
-  [2290, 1170, 275, 150, '#e2e8f0']   // Sân đọc sách phía nam Thư viện
+  [1140, 880, 285, 160, '#dcd9d0'],   // Quảng trường trung tâm trước Tòa 15T
+  [650, 880, 210, 45, '#dcd9d0'],     // Sân trước Hội trường A
+  [1775, 460, 290, 165, '#dad7ce'],   // Sân sinh hoạt giữa KTX & Căn tin
+  [2290, 1170, 275, 150, '#dcd9d0']   // Sân đọc sách phía nam Thư viện
 ];
 
 /* Sân thể thao ngoài trời trang trí (khu vực trống phía bắc cạnh Tòa nhà Thể chất) */
 const CAMPUS_COURTS = [
-  { x: 1700, y: 80, w: 280, h: 160, color: '#2b6cb0', border: '#ffffff' },
-  { x: 2020, y: 80, w: 280, h: 160, color: '#c05621', border: '#ffffff' }
+  { x: 1700, y: 80, w: 280, h: 160, color: '#2b547e', border: '#e2e8f0' },
+  { x: 2020, y: 80, w: 280, h: 160, color: '#9c4a32', border: '#e2e8f0' }
 ];
 
 /* Vạch qua đường tại các giao lộ [x, y, horizontal] */
