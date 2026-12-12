@@ -9,7 +9,8 @@ $am = $activeMenu ?? '';
   </div>
 
   <nav class="menu">
-    <a href="index.php" class="menu-item <?= $am === 'home' ? 'active' : '' ?>"><?= svg_icon('map', '', 17) ?> <span>Bản đồ khuôn viên 3D</span></a>
+    <a href="index.php" class="menu-item <?= $am === 'intro' ? 'active' : '' ?>"><?= svg_icon('building-2', '', 17) ?> <span>Giới thiệu hệ thống</span></a>
+    <a href="index.php?c=auth&a=map" class="menu-item <?= $am === 'home' ? 'active' : '' ?>"><?= svg_icon('map', '', 17) ?> <span>Bản đồ khuôn viên 3D</span></a>
 
     <?php if (!$u): ?>
       <div class="menu-group">CHỨC NĂNG HỆ THỐNG</div>

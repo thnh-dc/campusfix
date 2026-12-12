@@ -33,7 +33,7 @@ if ($u && !empty($u['HoTen'])) {
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/icons.js"></script>
 </head>
-<body class="<?= ($activeMenu ?? '') === 'home' ? 'is-home' : '' ?>">
+<body class="<?= ($activeMenu ?? '') === 'home' ? 'is-home' : (($activeMenu ?? '') === 'intro' ? 'is-intro' : '') ?>">
 <header class="header">
   <button class="icon-btn menu-toggle-btn" id="btn-menu" aria-label="Mở/Thu gọn menu" title="Menu chức năng">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>

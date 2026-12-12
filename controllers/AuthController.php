@@ -9,19 +9,24 @@ class AuthController {
                 db()->prepare("UPDATE Notify SET DaDoc = 1 WHERE MaThongBao = ? AND MaNguoiNhan = ?")
                     ->execute([$id, currentUser()['MaUser']]);
             }
-            redirect('index.php');
+            redirect('index.php?c=auth&a=map');
         }
+        $activeMenu = 'intro';
+        require __DIR__ . '/../views/sub00_auth/gioi_thieu.php';
+    }
+
+    public function map(): void {
         $activeMenu = 'home';
         require __DIR__ . '/../views/sub00_auth/trang_chu.php';
     }
 
     public function login(): void {
-        if (isLoggedIn()) redirect('index.php');
+        if (isLoggedIn()) redirect('index.php?c=auth&a=map');
 
-        $redirectTo = $_GET['redirect'] ?? ($_POST['redirect'] ?? 'index.php');
+        $redirectTo = $_GET['redirect'] ?? ($_POST['redirect'] ?? 'index.php?c=auth&a=map');
         // Chỉ cho phép đường dẫn nội bộ an toàn
         if (strpos($redirectTo, 'index.php') !== 0) {
-            $redirectTo = 'index.php';
+            $redirectTo = 'index.php?c=auth&a=map';
         }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -80,11 +85,11 @@ class AuthController {
     }
 
     public function register(): void {
-        if (isLoggedIn()) redirect('index.php');
+        if (isLoggedIn()) redirect('index.php?c=auth&a=map');
 
-        $redirectTo = $_GET['redirect'] ?? ($_POST['redirect'] ?? 'index.php');
+        $redirectTo = $_GET['redirect'] ?? ($_POST['redirect'] ?? 'index.php?c=auth&a=map');
         if (strpos($redirectTo, 'index.php') !== 0) {
-            $redirectTo = 'index.php';
+            $redirectTo = 'index.php?c=auth&a=map';
         }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
