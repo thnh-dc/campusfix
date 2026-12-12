@@ -18,7 +18,7 @@ require __DIR__ . '/../layouts/header.php';
   <div class="card">
     <div class="detail-header-bar">
       <div>
-        <a href="index.php?c=tiepnhancamera&a=index" class="btn btn-ghost btn-sm" style="margin-bottom:8px">← Quay lại danh sách yêu cầu</a>
+        <a href="index.php?c=tiepnhancamera&a=index" class="btn btn-ghost btn-sm" style="margin-bottom:8px"><?= svg_icon('arrow-left', '', 14) ?> Quay lại danh sách yêu cầu</a>
         <h2 style="margin:4px 0 0">Yêu cầu camera #<?= (int)$selectedYc['MaYeuCau'] ?> – <?= e($selectedYc['TieuDe']) ?></h2>
       </div>
       <div><?= statusBadge($selectedYc['TrangThai']) ?></div>
@@ -35,7 +35,7 @@ require __DIR__ . '/../layouts/header.php';
       </div>
       <div class="detail-meta-item">
         <small>Khung giờ cần trích xuất</small>
-        <strong><?= date('H:i d/m/Y', strtotime($selectedYc['KhungGioBatDau'])) ?> → <?= date('H:i d/m/Y', strtotime($selectedYc['KhungGioKetThuc'])) ?></strong>
+        <strong><?= date('H:i d/m/Y', strtotime($selectedYc['KhungGioBatDau'])) ?> <?= svg_icon('arrow-right', '', 13) ?> <?= date('H:i d/m/Y', strtotime($selectedYc['KhungGioKetThuc'])) ?></strong>
       </div>
       <div class="detail-meta-item">
         <small>Ngày gửi</small>
@@ -105,14 +105,14 @@ require __DIR__ . '/../layouts/header.php';
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
       <div>
-        <h2 style="margin:0 0 2px">📨 Danh sách yêu cầu kiểm tra camera chờ duyệt &amp; phân công</h2>
+        <h2 style="margin:0 0 2px"><?= svg_icon('send', '', 20) ?> Danh sách yêu cầu kiểm tra camera chờ duyệt &amp; phân công</h2>
         <small style="color:var(--muted)">Chọn một yêu cầu để xem đầy đủ chi tiết và thực hiện duyệt, từ chối hoặc chuyển bộ phận an ninh.</small>
       </div>
       <span class="badge badge-primary"><?= count($danhSach) ?> yêu cầu đang chờ</span>
     </div>
 
     <?php if ($selectedId > 0): ?>
-      <div class="alert alert-err">⚠️ Không tìm thấy yêu cầu camera #<?= $selectedId ?> trong danh sách chờ duyệt/phân công.</div>
+      <div class="alert alert-err"><?= svg_icon('alert-triangle', '', 16) ?> Không tìm thấy yêu cầu camera #<?= $selectedId ?> trong danh sách chờ duyệt/phân công.</div>
     <?php endif; ?>
 
     <?php if (!$danhSach): ?>
@@ -138,11 +138,11 @@ require __DIR__ . '/../layouts/header.php';
                 <td><b><?= e($yc['TieuDe']) ?></b></td>
                 <td><?= e($yc['TenToaNha']) ?><br><small style="color:var(--muted)">Phòng <?= e($yc['TenPhong']) ?></small></td>
                 <td><?= e($yc['NguoiGui']) ?></td>
-                <td><small><?= date('H:i d/m', strtotime($yc['KhungGioBatDau'])) ?> → <?= date('H:i d/m', strtotime($yc['KhungGioKetThuc'])) ?></small></td>
+                <td><small><?= date('H:i d/m', strtotime($yc['KhungGioBatDau'])) ?> <?= svg_icon('arrow-right', '', 12) ?> <?= date('H:i d/m', strtotime($yc['KhungGioKetThuc'])) ?></small></td>
                 <td><?= statusBadge($yc['TrangThai']) ?></td>
                 <td style="text-align:right">
                   <a href="index.php?c=tiepnhancamera&a=index&id=<?= (int)$yc['MaYeuCau'] ?>" class="btn btn-primary btn-sm">
-                    <?= $yc['TrangThai'] === 'CHO_DUYET' ? 'Xem chi tiết &amp; Duyệt →' : 'Xem chi tiết &amp; Chuyển →' ?>
+                    <?= $yc['TrangThai'] === 'CHO_DUYET' ? 'Xem chi tiết &amp; Duyệt ' . svg_icon('arrow-right', '', 13) : 'Xem chi tiết &amp; Chuyển ' . svg_icon('arrow-right', '', 13) ?>
                   </a>
                 </td>
               </tr>

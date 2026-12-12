@@ -5,7 +5,7 @@ require __DIR__ . '/../layouts/header.php';
 ?>
 <div class="card auth-card" style="max-width:540px">
   <div class="auth-header">
-    <div class="auth-icon-circle" style="background:linear-gradient(135deg,#0ea5e9,#6366f1)">📝</div>
+    <div class="auth-icon-circle" style="background:linear-gradient(135deg,#0ea5e9,#6366f1)"><?= svg_icon('user-plus', '', 26) ?></div>
     <h2 style="margin:0 0 6px">Đăng ký tài khoản</h2>
     <p style="color:var(--muted);font-size:13.5px;margin:0">Dành cho Sinh viên và Giảng viên Trường Đại học Quy Nhơn sử dụng tiện ích &amp; an ninh khuôn viên.</p>
   </div>

@@ -3,7 +3,7 @@ $pageTitle = 'Gửi phản ánh sự cố tiện ích';
 require __DIR__ . '/../layouts/header.php';
 ?>
 <div class="card form-card-center" style="max-width:740px;margin:16px auto">
-  <h2>✍️ Gửi phản ánh sự cố tiện ích</h2>
+  <h2><?= svg_icon('pen-line', '', 20) ?> Gửi phản ánh sự cố tiện ích</h2>
   <form method="POST" enctype="multipart/form-data" class="std-form">
     <label>Danh mục sự cố *
       <select name="MaDanhMuc" required>

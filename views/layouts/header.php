@@ -31,6 +31,7 @@ if ($u && !empty($u['HoTen'])) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/icons.js"></script>
 </head>
 <body class="<?= ($activeMenu ?? '') === 'home' ? 'is-home' : '' ?>">
 <header class="header">
@@ -114,7 +115,7 @@ if ($u && !empty($u['HoTen'])) {
   <main class="main">
     <?php if ($flash): ?>
       <div class="alert <?= $flash['type'] === 'err' ? 'alert-err' : 'alert-ok' ?>">
-        <span><?= $flash['type'] === 'err' ? '⚠️' : '✅' ?></span>
+        <span><?= $flash['type'] === 'err' ? svg_icon('alert-triangle', '', 18) : svg_icon('check-circle', '', 18) ?></span>
         <span><?= e($flash['message']) ?></span>
       </div>
     <?php endif; ?>

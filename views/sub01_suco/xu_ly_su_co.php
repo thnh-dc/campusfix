@@ -18,7 +18,7 @@ require __DIR__ . '/../layouts/header.php';
   <div class="card">
     <div class="detail-header-bar">
       <div>
-        <a href="index.php?c=suco&a=xuly" class="btn btn-ghost btn-sm" style="margin-bottom:8px">← Quay lại danh sách nhiệm vụ</a>
+        <a href="index.php?c=suco&a=xuly" class="btn btn-ghost btn-sm" style="margin-bottom:8px"><?= svg_icon('arrow-left', '', 14) ?> Quay lại danh sách nhiệm vụ</a>
         <h2 style="margin:4px 0 0">Nhiệm vụ sự cố #<?= (int)$selectedNv['MaPhanAnh'] ?> – <?= e($selectedNv['TieuDe']) ?></h2>
       </div>
       <div style="display:flex;gap:8px;align-items:center">
@@ -52,7 +52,7 @@ require __DIR__ . '/../layouts/header.php';
       <?php endif; ?>
       <?php if (!empty($selectedNv['AnhHienTruong'])): ?>
         <div style="margin-top:12px">
-          <a href="<?= e($selectedNv['AnhHienTruong']) ?>" target="_blank" style="color:var(--primary);font-weight:600;font-size:13px">🖼️ Mở ảnh hiện trường</a>
+          <a href="<?= e($selectedNv['AnhHienTruong']) ?>" target="_blank" style="color:var(--primary);font-weight:600;font-size:13px"><?= svg_icon('image', '', 15) ?> Mở ảnh hiện trường</a>
           <img src="<?= e($selectedNv['AnhHienTruong']) ?>" alt="Ảnh hiện trường" class="detail-evidence-img">
         </div>
       <?php endif; ?>
@@ -60,7 +60,7 @@ require __DIR__ . '/../layouts/header.php';
 
     <?php if ($selectedNv['TrangThai'] !== 'HOAN_THANH'): ?>
       <form method="POST" enctype="multipart/form-data" class="std-form card" style="margin:0">
-        <h3>🔧 Cập nhật kết quả xử lý sự cố (UC1-04)</h3>
+        <h3><?= svg_icon('wrench', '', 18) ?> Cập nhật kết quả xử lý sự cố (UC1-04)</h3>
         <input type="hidden" name="MaPhanAnh" value="<?= (int)$selectedNv['MaPhanAnh'] ?>">
         <input type="hidden" name="MaPhanCong" value="<?= (int)$selectedNv['MaPhanCong'] ?>">
         <div class="row">
@@ -83,7 +83,7 @@ require __DIR__ . '/../layouts/header.php';
         <button type="submit" class="btn btn-primary btn-sm">Cập nhật kết quả xử lý</button>
       </form>
     <?php else: ?>
-      <div class="alert alert-ok">✅ Nhiệm vụ sự cố này đã được hoàn thành.</div>
+      <div class="alert alert-ok"><?= svg_icon('check-circle', '', 16) ?> Nhiệm vụ sự cố này đã được hoàn thành.</div>
     <?php endif; ?>
   </div>
 
@@ -92,7 +92,7 @@ require __DIR__ . '/../layouts/header.php';
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
       <div>
-        <h2 style="margin:0 0 2px">🔧 Danh sách nhiệm vụ xử lý sự cố được phân công</h2>
+        <h2 style="margin:0 0 2px"><?= svg_icon('wrench', '', 20) ?> Danh sách nhiệm vụ xử lý sự cố được phân công</h2>
         <small style="color:var(--muted)">Chọn một nhiệm vụ để xem chi tiết hiện trường và cập nhật kết quả khắc phục.</small>
       </div>
       <span class="badge badge-primary"><?= count($nhiemVus) ?> nhiệm vụ</span>
@@ -125,7 +125,7 @@ require __DIR__ . '/../layouts/header.php';
                 <td><?= statusBadge($nv['TrangThaiPA']) ?></td>
                 <td style="text-align:right">
                   <a href="index.php?c=suco&a=xuly&id=<?= (int)$nv['MaPhanAnh'] ?>" class="btn <?= $nv['TrangThai'] === 'HOAN_THANH' ? 'btn-ghost' : 'btn-primary' ?> btn-sm">
-                    <?= $nv['TrangThai'] === 'HOAN_THANH' ? 'Xem chi tiết →' : 'Xem &amp; Xử lý →' ?>
+                    <?= $nv['TrangThai'] === 'HOAN_THANH' ? 'Xem chi tiết ' . svg_icon('arrow-right', '', 13) : 'Xem &amp; Xử lý ' . svg_icon('arrow-right', '', 13) ?>
                   </a>
                 </td>
               </tr>

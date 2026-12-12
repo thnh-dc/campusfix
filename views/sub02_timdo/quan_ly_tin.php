@@ -3,7 +3,7 @@ $pageTitle = 'Quản lý tin của tôi (UC2-05)';
 require __DIR__ . '/../layouts/header.php';
 ?>
 <div class="card">
-  <h2>🗂️ Quản lý tin đăng tìm / trả đồ của tôi</h2>
+  <h2><?= svg_icon('folder-kanban', '', 20) ?> Quản lý tin đăng tìm / trả đồ của tôi</h2>
   <div class="table-wrap">
     <table class="tbl">
       <thead>

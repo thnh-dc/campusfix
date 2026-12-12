@@ -18,7 +18,7 @@ require __DIR__ . '/../layouts/header.php';
   <div class="card">
     <div class="detail-header-bar">
       <div>
-        <a href="index.php?c=yeucaucamera&a=theodoi" class="btn btn-ghost btn-sm" style="margin-bottom:8px">← Quay lại danh sách yêu cầu</a>
+        <a href="index.php?c=yeucaucamera&a=theodoi" class="btn btn-ghost btn-sm" style="margin-bottom:8px"><?= svg_icon('arrow-left', '', 14) ?> Quay lại danh sách yêu cầu</a>
         <h2 style="margin:4px 0 0">Chi tiết yêu cầu camera #<?= (int)$selectedQ['MaYeuCau'] ?> – <?= e($selectedQ['TieuDe']) ?></h2>
       </div>
       <div><?= statusBadge($selectedQ['TrangThai']) ?></div>
@@ -39,7 +39,7 @@ require __DIR__ . '/../layouts/header.php';
       </div>
       <div class="detail-meta-item">
         <small>Khung giờ kiểm tra</small>
-        <strong><?= date('H:i d/m/Y', strtotime($selectedQ['KhungGioBatDau'])) ?> → <?= date('H:i d/m/Y', strtotime($selectedQ['KhungGioKetThuc'])) ?></strong>
+        <strong><?= date('H:i d/m/Y', strtotime($selectedQ['KhungGioBatDau'])) ?> <?= svg_icon('arrow-right', '', 13) ?> <?= date('H:i d/m/Y', strtotime($selectedQ['KhungGioKetThuc'])) ?></strong>
       </div>
     </div>
 
@@ -49,7 +49,7 @@ require __DIR__ . '/../layouts/header.php';
     </div>
 
     <?php if (!empty($selectedQ['LyDoTuChoi'])): ?>
-      <div class="alert alert-err">⚠️ <b>Lý do từ chối:</b> <?= e($selectedQ['LyDoTuChoi']) ?></div>
+      <div class="alert alert-err"><?= svg_icon('alert-triangle', '', 16) ?> <b>Lý do từ chối:</b> <?= e($selectedQ['LyDoTuChoi']) ?></div>
     <?php endif; ?>
 
     <?php if (!empty($selectedQ['KetLuan'])): ?>
@@ -59,7 +59,7 @@ require __DIR__ . '/../layouts/header.php';
         <div><?= nl2br(e($selectedQ['KetLuan'])) ?></div>
         <?php if (!empty($selectedQ['TepTrichXuat'])): ?>
           <div style="margin-top:10px">
-            <a href="<?= e($selectedQ['TepTrichXuat']) ?>" target="_blank" class="btn btn-success btn-sm">📎 Xem dữ liệu trích xuất</a>
+            <a href="<?= e($selectedQ['TepTrichXuat']) ?>" target="_blank" class="btn btn-success btn-sm"><?= svg_icon('paperclip', '', 14) ?> Xem dữ liệu trích xuất</a>
           </div>
         <?php endif; ?>
       </div>
@@ -69,7 +69,7 @@ require __DIR__ . '/../layouts/header.php';
 <?php else: ?>
   <!-- MÀN HÌNH DANH SÁCH TRƯỚC -->
   <div class="card">
-    <h2>🛡️ Theo dõi &amp; Lịch sử yêu cầu kiểm tra camera</h2>
+    <h2><?= svg_icon('shield', '', 20) ?> Theo dõi &amp; Lịch sử yêu cầu kiểm tra camera</h2>
     <form method="GET" class="filter-bar">
       <input type="hidden" name="c" value="yeucaucamera">
       <input type="hidden" name="a" value="theodoi">
@@ -109,10 +109,10 @@ require __DIR__ . '/../layouts/header.php';
               <td><b>#<?= (int)$q['MaYeuCau'] ?></b><br><small style="color:var(--muted)"><?= date('d/m/Y', strtotime($q['NgayGui'])) ?></small></td>
               <td><b><?= e($q['TieuDe']) ?></b><br><small style="color:var(--muted)"><?= e($q['TenDanhMuc']) ?> · <?= e($q['NguoiGui']) ?></small></td>
               <td><?= e($q['TenToaNha']) ?><br><small style="color:var(--muted)">Phòng <?= e($q['TenPhong']) ?></small></td>
-              <td><small><?= date('H:i d/m', strtotime($q['KhungGioBatDau'])) ?> → <?= date('H:i d/m', strtotime($q['KhungGioKetThuc'])) ?></small></td>
+              <td><small><?= date('H:i d/m', strtotime($q['KhungGioBatDau'])) ?> <?= svg_icon('arrow-right', '', 12) ?> <?= date('H:i d/m', strtotime($q['KhungGioKetThuc'])) ?></small></td>
               <td><?= statusBadge($q['TrangThai']) ?></td>
               <td style="text-align:right">
-                <a href="index.php?c=yeucaucamera&a=theodoi&id=<?= (int)$q['MaYeuCau'] ?>" class="btn btn-ghost btn-sm">Xem chi tiết →</a>
+                <a href="index.php?c=yeucaucamera&a=theodoi&id=<?= (int)$q['MaYeuCau'] ?>" class="btn btn-ghost btn-sm">Xem chi tiết <?= svg_icon('arrow-right', '', 13) ?></a>
               </td>
             </tr>
           <?php endforeach; endif; ?>

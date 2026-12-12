@@ -171,3 +171,9 @@ function priorityBadge(string $priority): string {
     return '<span class="' . $cls . '">' . e($label) . '</span>';
 }
 
+function svg_icon(string $name, string $class = '', int $size = 16): string {
+    $safe = preg_replace('/[^a-z0-9-]/i', '', $name);
+    $cls = trim('svg-icon ' . $class);
+    return '<svg class="' . e($cls) . '" width="' . $size . '" height="' . $size . '" aria-hidden="true"><use href="assets/icons/sprite.svg#icon-' . e($safe) . '"></use></svg>';
+}
+

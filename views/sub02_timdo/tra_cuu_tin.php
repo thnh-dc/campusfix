@@ -4,7 +4,7 @@ $me = (int)currentUser()['MaUser'];
 require __DIR__ . '/../layouts/header.php';
 ?>
 <div class="card">
-  <h2>🔎 Tra cứu tin tìm đồ & trả đồ thất lạc</h2>
+  <h2><?= svg_icon('search', '', 20) ?> Tra cứu tin tìm đồ & trả đồ thất lạc</h2>
   <form method="GET" class="filter-bar">
     <input type="hidden" name="c" value="tindang">
     <input type="hidden" name="a" value="tracuu">
@@ -51,13 +51,13 @@ require __DIR__ . '/../layouts/header.php';
           <p style="font-size:13px;margin:0 0 6px"><b>Tài sản:</b> <?= e($t['TenTaiSan']) ?></p>
           <p style="font-size:13px;color:var(--muted);margin:0 0 8px"><?= e($t['MoTa']) ?></p>
           <p style="font-size:12px;color:var(--muted)">
-            📍 <?= e($t['TenToaNha'] . ' - ' . $t['TenPhong']) ?><br>
-            👤 <?= e($t['NguoiDang']) ?> · 🕒 <?= date('d/m/Y H:i', strtotime($t['ThoiGianPhatSinh'])) ?>
+            <?= svg_icon('map-pin', '', 13) ?> <?= e($t['TenToaNha'] . ' - ' . $t['TenPhong']) ?><br>
+            <?= svg_icon('user', '', 13) ?> <?= e($t['NguoiDang']) ?> · <?= svg_icon('clock', '', 13) ?> <?= date('d/m/Y H:i', strtotime($t['ThoiGianPhatSinh'])) ?>
           </p>
         </div>
         <div style="margin-top:10px">
           <?php if ((int)$t['MaNguoiDang'] !== $me && $t['TrangThai'] === 'DANG_TIM'): ?>
-            <a href="index.php?c=lienhe&a=index&tin=<?= (int)$t['MaTinDang'] ?>" class="btn btn-primary btn-sm" style="width:100%;text-align:center">💬 Liên hệ người đăng</a>
+            <a href="index.php?c=lienhe&a=index&tin=<?= (int)$t['MaTinDang'] ?>" class="btn btn-primary btn-sm" style="width:100%;text-align:center"><?= svg_icon('message-square', '', 14) ?> Liên hệ người đăng</a>
           <?php elseif ((int)$t['MaNguoiDang'] === $me): ?>
             <a href="index.php?c=tindang&a=quanly" class="btn btn-ghost btn-sm" style="width:100%;text-align:center">Quản lý tin của bạn</a>
           <?php endif; ?>

@@ -1739,7 +1739,7 @@ const initBuildingActionPanel = (function() {
     }
 
     staffListEl.innerHTML = list.map(it => {
-      const ico = it.kind === 'suco' ? '🔧' : (it.kind === 'camera' ? '📹' : '🎒');
+      const ico = svgIcon(it.kind === 'suco' ? 'wrench' : (it.kind === 'camera' ? 'video' : 'backpack'), '', 13);
       return `
         <a href="${escapeHtml(it.url)}" class="staff-item-card">
           <div class="staff-item-top">
@@ -1748,9 +1748,9 @@ const initBuildingActionPanel = (function() {
           </div>
           <div class="staff-item-title">${escapeHtml(it.title)}</div>
           <div class="staff-item-meta">
-            <span>📍 Phòng ${escapeHtml(it.room)}</span>
-            <span>👤 ${escapeHtml(it.sender)}</span>
-            <span>🕒 ${escapeHtml(it.created_at)}</span>
+            <span>${svgIcon('map-pin', '', 12)} Phòng ${escapeHtml(it.room)}</span>
+            <span>${svgIcon('user', '', 12)} ${escapeHtml(it.sender)}</span>
+            <span>${svgIcon('clock', '', 12)} ${escapeHtml(it.created_at)}</span>
           </div>
         </a>
       `;

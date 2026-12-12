@@ -4,7 +4,7 @@ require __DIR__ . '/../layouts/header.php';
 ?>
 <div class="grid-2">
   <div class="card">
-    <h3>🏢 Thêm tòa nhà / khu vực mới</h3>
+    <h3><?= svg_icon('building-2', '', 17) ?> Thêm tòa nhà / khu vực mới</h3>
     <form method="POST" class="std-form">
       <input type="hidden" name="action" value="them_toanha">
       <div class="row">
@@ -18,7 +18,7 @@ require __DIR__ . '/../layouts/header.php';
   </div>
 
   <div class="card">
-    <h3>🚪 Thêm phòng học / vị trí con</h3>
+    <h3><?= svg_icon('door-open', '', 17) ?> Thêm phòng học / vị trí con</h3>
     <form method="POST" class="std-form">
       <input type="hidden" name="action" value="them_phong">
       <label>Thuộc tòa nhà *

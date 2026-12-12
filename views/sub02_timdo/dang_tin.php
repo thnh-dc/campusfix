@@ -3,7 +3,7 @@ $pageTitle = 'Đăng tin báo mất / nhặt được tài sản';
 require __DIR__ . '/../layouts/header.php';
 ?>
 <div class="card form-card-center" style="max-width:740px;margin:16px auto">
-  <h2>📢 Đăng tin báo mất / nhặt được tài sản</h2>
+  <h2><?= svg_icon('megaphone', '', 20) ?> Đăng tin báo mất / nhặt được tài sản</h2>
   <form method="POST" enctype="multipart/form-data" class="std-form">
     <div class="row">
       <label>Loại tin *

@@ -3,7 +3,7 @@ $pageTitle = 'Quản lý danh mục sự cố & an ninh (UC4-05)';
 require __DIR__ . '/../layouts/header.php';
 ?>
 <div class="card">
-  <h3>➕ Thêm danh mục mới</h3>
+  <h3><?= svg_icon('plus', '', 17) ?> Thêm danh mục mới</h3>
   <form method="POST" class="std-form">
     <input type="hidden" name="action" value="them">
     <div class="grid-3">
@@ -21,7 +21,7 @@ require __DIR__ . '/../layouts/header.php';
 </div>
 
 <div class="card">
-  <h2>🏷️ Danh mục sự cố & an ninh</h2>
+  <h2><?= svg_icon('tag', '', 20) ?> Danh mục sự cố & an ninh</h2>
   <table class="tbl">
     <thead><tr><th>Phân loại</th><th>Tên danh mục</th><th>Mô tả</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
     <tbody>

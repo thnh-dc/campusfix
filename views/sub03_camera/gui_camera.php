@@ -3,7 +3,7 @@ $pageTitle = 'Gửi yêu cầu kiểm tra camera & an ninh';
 require __DIR__ . '/../layouts/header.php';
 ?>
 <div class="card form-card-center" style="max-width:740px;margin:16px auto">
-  <h2>📹 Gửi yêu cầu kiểm tra camera & an ninh</h2>
+  <h2><?= svg_icon('video', '', 20) ?> Gửi yêu cầu kiểm tra camera & an ninh</h2>
   <form method="POST" enctype="multipart/form-data" class="std-form">
     <label>Lý do / Danh mục yêu cầu *
       <select name="MaDanhMuc" required>

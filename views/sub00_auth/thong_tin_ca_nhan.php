@@ -4,7 +4,7 @@ $u = currentUser();
 require __DIR__ . '/../layouts/header.php';
 ?>
 <div class="card" style="max-width:620px">
-  <h2>👤 Thông tin cá nhân</h2>
+  <h2><?= svg_icon('user', '', 20) ?> Thông tin cá nhân</h2>
   <form method="POST" class="std-form">
     <div class="row">
       <label>Mã số định danh

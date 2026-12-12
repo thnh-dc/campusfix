@@ -18,7 +18,7 @@ require __DIR__ . '/../layouts/header.php';
   <div class="card">
     <div class="detail-header-bar">
       <div>
-        <a href="index.php?c=suco&a=tiepnhan" class="btn btn-ghost btn-sm" style="margin-bottom:8px">← Quay lại danh sách</a>
+        <a href="index.php?c=suco&a=tiepnhan" class="btn btn-ghost btn-sm" style="margin-bottom:8px"><?= svg_icon('arrow-left', '', 14) ?> Quay lại danh sách</a>
         <h2 style="margin:4px 0 0">Phản ánh sự cố #<?= (int)$selectedItem['MaPhanAnh'] ?> – <?= e($selectedItem['TieuDe']) ?></h2>
       </div>
       <div style="display:flex;gap:8px;align-items:center">
@@ -51,7 +51,7 @@ require __DIR__ . '/../layouts/header.php';
       <div><?= nl2br(e($selectedItem['NoiDung'])) ?></div>
       <?php if (!empty($selectedItem['AnhHienTruong'])): ?>
         <div style="margin-top:12px">
-          <a href="<?= e($selectedItem['AnhHienTruong']) ?>" target="_blank" style="color:var(--primary);font-weight:600;font-size:13px">🖼️ Mở ảnh hiện trường kích thước đầy đủ</a>
+          <a href="<?= e($selectedItem['AnhHienTruong']) ?>" target="_blank" style="color:var(--primary);font-weight:600;font-size:13px"><?= svg_icon('image', '', 15) ?> Mở ảnh hiện trường kích thước đầy đủ</a>
           <img src="<?= e($selectedItem['AnhHienTruong']) ?>" alt="Ảnh hiện trường" class="detail-evidence-img">
         </div>
       <?php endif; ?>
@@ -118,14 +118,14 @@ require __DIR__ . '/../layouts/header.php';
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
       <div>
-        <h2 style="margin:0 0 2px">📥 Danh sách phản ánh sự cố chờ tiếp nhận &amp; phân công</h2>
+        <h2 style="margin:0 0 2px"><?= svg_icon('inbox', '', 20) ?> Danh sách phản ánh sự cố chờ tiếp nhận &amp; phân công</h2>
         <small style="color:var(--muted)">Chọn một phản ánh bên dưới để xem đầy đủ chi tiết và thực hiện tiếp nhận, từ chối hoặc phân công xử lý.</small>
       </div>
       <span class="badge badge-primary"><?= count($danhSach) ?> phiếu đang chờ</span>
     </div>
 
     <?php if ($selectedId > 0): ?>
-      <div class="alert alert-err">⚠️ Không tìm thấy phản ánh #<?= $selectedId ?> trong danh sách chờ tiếp nhận/phân công (có thể phiếu đã được chuyển xử lý hoặc đóng).</div>
+      <div class="alert alert-err"><?= svg_icon('alert-triangle', '', 16) ?> Không tìm thấy phản ánh #<?= $selectedId ?> trong danh sách chờ tiếp nhận/phân công (có thể phiếu đã được chuyển xử lý hoặc đóng).</div>
     <?php endif; ?>
 
     <?php if (!$danhSach): ?>
@@ -157,7 +157,7 @@ require __DIR__ . '/../layouts/header.php';
                 <td><small><?= date('d/m/Y H:i', strtotime($item['NgayGui'])) ?></small></td>
                 <td style="text-align:right">
                   <a href="index.php?c=suco&a=tiepnhan&id=<?= (int)$item['MaPhanAnh'] ?>" class="btn btn-primary btn-sm">
-                    <?= $item['TrangThai'] === 'CHO_TIEP_NHAN' ? 'Xem chi tiết &amp; Duyệt →' : 'Xem chi tiết &amp; Phân công →' ?>
+                    <?= $item['TrangThai'] === 'CHO_TIEP_NHAN' ? 'Xem chi tiết &amp; Duyệt ' . svg_icon('arrow-right', '', 13) : 'Xem chi tiết &amp; Phân công ' . svg_icon('arrow-right', '', 13) ?>
                   </a>
                 </td>
               </tr>

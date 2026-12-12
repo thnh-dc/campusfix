@@ -63,44 +63,44 @@ const ZONE_TYPES = {
 /* Danh mục phản ánh theo loại khu vực */
 const CATEGORIES = {
   theory: [
-    { id: 'equipment', icon: '📽️', label: 'Thiết bị phòng học' },
-    { id: 'electric',  icon: '💡', label: 'Điện / Đèn / Quạt / Máy lạnh' },
-    { id: 'water',     icon: '🚰', label: 'Nước / Vệ sinh' },
-    { id: 'facility',  icon: '🪑', label: 'Bàn ghế / Cơ sở vật chất' },
-    { id: 'wifi',      icon: '📶', label: 'Wifi / Mạng' },
-    { id: 'security',  icon: '🛡️', label: 'An ninh / Trật tự' }
+    { id: 'equipment', icon: 'projector',     label: 'Thiết bị phòng học' },
+    { id: 'electric',  icon: 'lightbulb',     label: 'Điện / Đèn / Quạt / Máy lạnh' },
+    { id: 'water',     icon: 'droplets',      label: 'Nước / Vệ sinh' },
+    { id: 'facility',  icon: 'armchair',      label: 'Bàn ghế / Cơ sở vật chất' },
+    { id: 'wifi',      icon: 'wifi',          label: 'Wifi / Mạng' },
+    { id: 'security',  icon: 'shield',        label: 'An ninh / Trật tự' }
   ],
   practice: [
-    { id: 'lab',       icon: '🔬', label: 'Thiết bị thực hành / Thí nghiệm' },
-    { id: 'safety',    icon: '🧯', label: 'An toàn PCCC / Hoá chất' },
-    { id: 'electric',  icon: '💡', label: 'Điện / Đèn / Quạt / Máy lạnh' },
-    { id: 'water',     icon: '🚰', label: 'Nước / Vệ sinh' },
-    { id: 'wifi',      icon: '📶', label: 'Wifi / Mạng' },
-    { id: 'security',  icon: '🛡️', label: 'An ninh / Trật tự' }
+    { id: 'lab',       icon: 'flask-conical', label: 'Thiết bị thực hành / Thí nghiệm' },
+    { id: 'safety',    icon: 'flame',         label: 'An toàn PCCC / Hoá chất' },
+    { id: 'electric',  icon: 'lightbulb',     label: 'Điện / Đèn / Quạt / Máy lạnh' },
+    { id: 'water',     icon: 'droplets',      label: 'Nước / Vệ sinh' },
+    { id: 'wifi',      icon: 'wifi',          label: 'Wifi / Mạng' },
+    { id: 'security',  icon: 'shield',        label: 'An ninh / Trật tự' }
   ],
   parking: [
-    { id: 'lost',      icon: '🔑', label: 'Mất / Thất lạc tài sản' },
-    { id: 'roof',      icon: '🏚️', label: 'Mái che / Nền sân hư hỏng' },
-    { id: 'camera',    icon: '📹', label: 'Camera / Chiếu sáng' },
-    { id: 'order',     icon: '🛵', label: 'Sắp xếp xe / Trật tự' },
-    { id: 'security',  icon: '🛡️', label: 'An ninh' },
-    { id: 'other',     icon: '📝', label: 'Khác' }
+    { id: 'lost',      icon: 'key',           label: 'Mất / Thất lạc tài sản' },
+    { id: 'roof',      icon: 'warehouse',     label: 'Mái che / Nền sân hư hỏng' },
+    { id: 'camera',    icon: 'video',         label: 'Camera / Chiếu sáng' },
+    { id: 'order',     icon: 'bike',          label: 'Sắp xếp xe / Trật tự' },
+    { id: 'security',  icon: 'shield',        label: 'An ninh' },
+    { id: 'other',     icon: 'file-text',     label: 'Khác' }
   ],
   dorm: [
-    { id: 'room',      icon: '🛏️', label: 'Phòng ở / Giường tủ' },
-    { id: 'electric',  icon: '💡', label: 'Điện' },
-    { id: 'water',     icon: '🚿', label: 'Nước / Nhà vệ sinh' },
-    { id: 'wifi',      icon: '📶', label: 'Wifi / Mạng' },
-    { id: 'security',  icon: '🛡️', label: 'An ninh / Trật tự' },
-    { id: 'health',    icon: '🩺', label: 'Y tế / Vệ sinh môi trường' }
+    { id: 'room',      icon: 'bed',           label: 'Phòng ở / Giường tủ' },
+    { id: 'electric',  icon: 'lightbulb',     label: 'Điện' },
+    { id: 'water',     icon: 'droplets',      label: 'Nước / Nhà vệ sinh' },
+    { id: 'wifi',      icon: 'wifi',          label: 'Wifi / Mạng' },
+    { id: 'security',  icon: 'shield',        label: 'An ninh / Trật tự' },
+    { id: 'health',    icon: 'stethoscope',   label: 'Y tế / Vệ sinh môi trường' }
   ],
   other: [
-    { id: 'facility',  icon: '🏗️', label: 'Cơ sở vật chất' },
-    { id: 'electric',  icon: '💡', label: 'Điện / Chiếu sáng' },
-    { id: 'water',     icon: '🚰', label: 'Nước / Vệ sinh' },
-    { id: 'service',   icon: '🍜', label: 'Dịch vụ / Chất lượng phục vụ' },
-    { id: 'security',  icon: '🛡️', label: 'An ninh / Trật tự' },
-    { id: 'other',     icon: '📝', label: 'Khác' }
+    { id: 'facility',  icon: 'hammer',        label: 'Cơ sở vật chất' },
+    { id: 'electric',  icon: 'lightbulb',     label: 'Điện / Chiếu sáng' },
+    { id: 'water',     icon: 'droplets',      label: 'Nước / Vệ sinh' },
+    { id: 'service',   icon: 'utensils',      label: 'Dịch vụ / Chất lượng phục vụ' },
+    { id: 'security',  icon: 'shield',        label: 'An ninh / Trật tự' },
+    { id: 'other',     icon: 'file-text',     label: 'Khác' }
   ]
 };
 

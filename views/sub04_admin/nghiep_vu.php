@@ -21,7 +21,7 @@ require __DIR__ . '/../layouts/header.php';
   <div class="card">
     <div class="detail-header-bar">
       <div>
-        <a href="index.php?c=nghiepvu&a=index" class="btn btn-ghost btn-sm" style="margin-bottom:8px">← Quay lại danh sách nghiệp vụ</a>
+        <a href="index.php?c=nghiepvu&a=index" class="btn btn-ghost btn-sm" style="margin-bottom:8px"><?= svg_icon('arrow-left', '', 14) ?> Quay lại danh sách nghiệp vụ</a>
         <h2 style="margin:4px 0 0">Tin đồ thất lạc #<?= (int)$detail['MaTinDang'] ?> – <?= e($detail['TieuDe']) ?></h2>
       </div>
       <div><?= statusBadge($detail['TrangThai']) ?></div>
@@ -40,7 +40,7 @@ require __DIR__ . '/../layouts/header.php';
     </div>
 
     <form method="POST" class="std-form card" style="margin:0;border-color:#fecaca;background:#fff5f5" onsubmit="return confirm('Xác nhận xóa tin đăng vi phạm này?')">
-      <h3 style="color:var(--danger)">🗑️ Gỡ bỏ tin đăng vi phạm / giả mạo (UC4-08)</h3>
+      <h3 style="color:var(--danger)"><?= svg_icon('trash-2', '', 17) ?> Gỡ bỏ tin đăng vi phạm / giả mạo (UC4-08)</h3>
       <input type="hidden" name="action" value="xoa_tin">
       <input type="hidden" name="MaTinDang" value="<?= (int)$detail['MaTinDang'] ?>">
       <label>Lý do xóa tin *
@@ -55,7 +55,7 @@ require __DIR__ . '/../layouts/header.php';
   <div class="card">
     <div class="detail-header-bar">
       <div>
-        <a href="index.php?c=nghiepvu&a=index" class="btn btn-ghost btn-sm" style="margin-bottom:8px">← Quay lại danh sách nghiệp vụ</a>
+        <a href="index.php?c=nghiepvu&a=index" class="btn btn-ghost btn-sm" style="margin-bottom:8px"><?= svg_icon('arrow-left', '', 14) ?> Quay lại danh sách nghiệp vụ</a>
         <h2 style="margin:4px 0 0">Phản ánh sự cố #<?= (int)$detail['MaPhanAnh'] ?> – <?= e($detail['TieuDe']) ?></h2>
       </div>
       <div style="display:flex;gap:8px;align-items:center">
@@ -82,7 +82,7 @@ require __DIR__ . '/../layouts/header.php';
   <div class="card">
     <div class="detail-header-bar">
       <div>
-        <a href="index.php?c=nghiepvu&a=index" class="btn btn-ghost btn-sm" style="margin-bottom:8px">← Quay lại danh sách nghiệp vụ</a>
+        <a href="index.php?c=nghiepvu&a=index" class="btn btn-ghost btn-sm" style="margin-bottom:8px"><?= svg_icon('arrow-left', '', 14) ?> Quay lại danh sách nghiệp vụ</a>
         <h2 style="margin:4px 0 0">Yêu cầu camera #<?= (int)$detail['MaYeuCau'] ?> – <?= e($detail['TieuDe']) ?></h2>
       </div>
       <div><?= statusBadge($detail['TrangThai']) ?></div>
@@ -92,7 +92,7 @@ require __DIR__ . '/../layouts/header.php';
       <div class="detail-meta-item"><small>Danh mục an ninh</small><strong><?= e($detail['TenDanhMuc']) ?></strong></div>
       <div class="detail-meta-item"><small>Người gửi</small><strong><?= e($detail['HoTen']) ?></strong></div>
       <div class="detail-meta-item"><small>Khu vực / Phòng</small><strong><?= e($detail['TenToaNha'] . ' – Phòng ' . $detail['TenPhong']) ?></strong></div>
-      <div class="detail-meta-item"><small>Khung giờ</small><strong><?= date('H:i d/m/Y', strtotime($detail['KhungGioBatDau'])) ?> → <?= date('H:i d/m/Y', strtotime($detail['KhungGioKetThuc'])) ?></strong></div>
+      <div class="detail-meta-item"><small>Khung giờ</small><strong><?= date('H:i d/m/Y', strtotime($detail['KhungGioBatDau'])) ?> <?= svg_icon('arrow-right', '', 13) ?> <?= date('H:i d/m/Y', strtotime($detail['KhungGioKetThuc'])) ?></strong></div>
     </div>
 
     <div class="detail-content-box">
@@ -104,7 +104,7 @@ require __DIR__ . '/../layouts/header.php';
 <?php else: ?>
   <!-- MÀN HÌNH DANH SÁCH TRƯỚC (UC4-06) -->
   <div class="card">
-    <h2>🗃️ Danh sách tin đăng tìm đồ &amp; kiểm duyệt (SUB-02)</h2>
+    <h2><?= svg_icon('archive', '', 20) ?> Danh sách tin đăng tìm đồ &amp; kiểm duyệt (SUB-02)</h2>
     <div class="table-wrap">
       <table class="tbl">
         <thead><tr><th>Mã</th><th>Tiêu đề tin</th><th>Người đăng</th><th>Khu vực</th><th>Trạng thái</th><th style="text-align:right">Thao tác</th></tr></thead>
@@ -119,7 +119,7 @@ require __DIR__ . '/../layouts/header.php';
               <td><?= e($t['TenToaNha']) ?></td>
               <td><?= statusBadge($t['TrangThai']) ?></td>
               <td style="text-align:right">
-                <a href="index.php?c=nghiepvu&a=index&loai=timdo&id=<?= (int)$t['MaTinDang'] ?>" class="btn btn-primary btn-sm">Xem chi tiết →</a>
+                <a href="index.php?c=nghiepvu&a=index&loai=timdo&id=<?= (int)$t['MaTinDang'] ?>" class="btn btn-primary btn-sm">Xem chi tiết <?= svg_icon('arrow-right', '', 13) ?></a>
               </td>
             </tr>
           <?php endforeach; endif; ?>
@@ -141,7 +141,7 @@ require __DIR__ . '/../layouts/header.php';
                 <td><?= e($s['TieuDe']) ?></td>
                 <td><?= e($s['TenToaNha']) ?></td>
                 <td><?= statusBadge($s['TrangThai']) ?></td>
-                <td style="text-align:right"><a href="index.php?c=nghiepvu&a=index&loai=suco&id=<?= (int)$s['MaPhanAnh'] ?>" class="btn btn-ghost btn-sm">Xem →</a></td>
+                <td style="text-align:right"><a href="index.php?c=nghiepvu&a=index&loai=suco&id=<?= (int)$s['MaPhanAnh'] ?>" class="btn btn-ghost btn-sm">Xem <?= svg_icon('arrow-right', '', 13) ?></a></td>
               </tr>
             <?php endforeach; ?>
           </tbody>
@@ -161,7 +161,7 @@ require __DIR__ . '/../layouts/header.php';
                 <td><?= e($c['TieuDe']) ?></td>
                 <td><?= e($c['TenToaNha']) ?></td>
                 <td><?= statusBadge($c['TrangThai']) ?></td>
-                <td style="text-align:right"><a href="index.php?c=nghiepvu&a=index&loai=camera&id=<?= (int)$c['MaYeuCau'] ?>" class="btn btn-ghost btn-sm">Xem →</a></td>
+                <td style="text-align:right"><a href="index.php?c=nghiepvu&a=index&loai=camera&id=<?= (int)$c['MaYeuCau'] ?>" class="btn btn-ghost btn-sm">Xem <?= svg_icon('arrow-right', '', 13) ?></a></td>
               </tr>
             <?php endforeach; ?>
           </tbody>

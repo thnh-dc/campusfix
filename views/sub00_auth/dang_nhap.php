@@ -5,7 +5,7 @@ require __DIR__ . '/../layouts/header.php';
 ?>
 <div class="card auth-card">
   <div class="auth-header">
-    <div class="auth-icon-circle">🔑</div>
+    <div class="auth-icon-circle"><?= svg_icon('key', '', 26) ?></div>
     <h2 style="margin:0 0 6px">Đăng nhập hệ thống</h2>
     <p style="color:var(--muted);font-size:13.5px;margin:0">Sử dụng tài khoản được cấp hoặc đăng kí tài khoản bằng MSSV/MGV để đăng nhập hệ thống</p>
   </div>

@@ -4,10 +4,10 @@ require __DIR__ . '/../layouts/header.php';
 ?>
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px">
   <div>
-    <h2 style="margin:0 0 2px">📊 Thống kê số liệu toàn hệ thống</h2>
+    <h2 style="margin:0 0 2px"><?= svg_icon('bar-chart-2', '', 20) ?> Thống kê số liệu toàn hệ thống</h2>
     <small style="color:var(--muted)">Tổng hợp dữ liệu phản ánh sự cố tiện ích, đồ thất lạc và yêu cầu kiểm tra camera theo thời gian thực.</small>
   </div>
-  <a href="index.php?c=thongke&a=index&export=csv" class="btn btn-success">⬇️ Xuất báo cáo CSV (Excel)</a>
+  <a href="index.php?c=thongke&a=index&export=csv" class="btn btn-success"><?= svg_icon('download', '', 15) ?> Xuất báo cáo CSV (Excel)</a>
 </div>
 
 <div class="grid-3" style="margin-bottom:20px">
@@ -29,7 +29,7 @@ require __DIR__ . '/../layouts/header.php';
 <div class="card">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
     <div>
-      <h3 style="margin:0 0 4px">📈 Biểu đồ cột: Phản ánh sự cố tiện ích &amp; Yêu cầu kiểm tra camera theo Tòa nhà / Khu vực</h3>
+      <h3 style="margin:0 0 4px"><?= svg_icon('trending-up', '', 17) ?> Biểu đồ cột: Phản ánh sự cố tiện ích &amp; Yêu cầu kiểm tra camera theo Tòa nhà / Khu vực</h3>
       <small style="color:var(--muted)">Chỉ hiển thị các tòa nhà/khu vực đã có phát sinh dữ liệu phản ánh sự cố hoặc yêu cầu kiểm tra camera.</small>
     </div>
     <div class="chart-legend">
@@ -51,7 +51,7 @@ require __DIR__ . '/../layouts/header.php';
 <!-- XẾP HẠNG TỪ BIỂU ĐỒ THỐNG KÊ -->
 <div class="grid-2" style="margin-bottom:20px">
   <div class="card" style="margin-bottom:0">
-    <h3 style="color:#2563eb">🏆 Xếp hạng khu vực phát sinh nhiều Sự cố tiện ích</h3>
+    <h3 style="color:#2563eb"><?= svg_icon('trophy', '', 17) ?> Xếp hạng khu vực phát sinh nhiều Sự cố tiện ích</h3>
     <?php if (empty($xepHangSuCo)): ?>
       <p class="empty" style="margin:0">Chưa ghi nhận phát sinh sự cố tiện ích tại các tòa nhà/khu vực.</p>
     <?php else: ?>
@@ -76,9 +76,7 @@ require __DIR__ . '/../layouts/header.php';
                     default => 'badge-muted',
                 };
                 $medal = match ($item['hang']) {
-                    1 => '🥇 ',
-                    2 => '🥈 ',
-                    3 => '🥉 ',
+                    1, 2, 3 => svg_icon('medal', '', 13) . ' ',
                     default => '',
                 };
               ?>
@@ -97,7 +95,7 @@ require __DIR__ . '/../layouts/header.php';
   </div>
 
   <div class="card" style="margin-bottom:0">
-    <h3 style="color:#ea580c">🛡️ Xếp hạng khu vực phát sinh nhiều Yêu cầu an ninh (Camera)</h3>
+    <h3 style="color:#ea580c"><?= svg_icon('shield', '', 17) ?> Xếp hạng khu vực phát sinh nhiều Yêu cầu an ninh (Camera)</h3>
     <?php if (empty($xepHangAnNinh)): ?>
       <p class="empty" style="margin:0">Chưa ghi nhận yêu cầu kiểm tra camera tại các tòa nhà/khu vực.</p>
     <?php else: ?>
@@ -122,9 +120,7 @@ require __DIR__ . '/../layouts/header.php';
                     default => 'badge-muted',
                 };
                 $medal = match ($item['hang']) {
-                    1 => '🥇 ',
-                    2 => '🥈 ',
-                    3 => '🥉 ',
+                    1, 2, 3 => svg_icon('medal', '', 13) . ' ',
                     default => '',
                 };
               ?>

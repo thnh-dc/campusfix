@@ -4,7 +4,7 @@ $me = (int)currentUser()['MaUser'];
 require __DIR__ . '/../layouts/header.php';
 ?>
 <div class="card">
-  <h2>💬 Hội thoại trao trả đồ thất lạc</h2>
+  <h2><?= svg_icon('message-square', '', 20) ?> Hội thoại trao trả đồ thất lạc</h2>
   <?php if (!$hoiThoais): ?>
     <p class="empty">Bạn chưa có cuộc hội thoại nào. Hãy vào mục "Tra cứu đồ thất lạc" và bấm "Liên hệ người đăng".</p>
   <?php else: ?>

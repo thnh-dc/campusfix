@@ -33,19 +33,19 @@ require __DIR__ . '/../layouts/header.php';
         <circle cx="12" cy="12" r="2" fill="#0f172a"/>
       </svg>
     </button>
-    <button type="button" class="ctrl-btn" id="btn-zoom-in" title="Phóng to (+)">＋</button>
+    <button type="button" class="ctrl-btn" id="btn-zoom-in" title="Phóng to (+)" aria-label="Phóng to"><?= svg_icon('plus', '', 16) ?></button>
     <span class="zoom-level" id="zoom-level">100%</span>
-    <button type="button" class="ctrl-btn" id="btn-zoom-out" title="Thu nhỏ (-)">－</button>
+    <button type="button" class="ctrl-btn" id="btn-zoom-out" title="Thu nhỏ (-)" aria-label="Thu nhỏ"><?= svg_icon('minus', '', 16) ?></button>
     <div class="ctrl-sep"></div>
     <button type="button" class="ctrl-btn ctrl-text" id="btn-view-mode" title="Chuyển góc nhìn 2D / 3D">2D</button>
     <button type="button" class="ctrl-btn" id="btn-toggle-labels" title="Ẩn / Hiện nhãn tòa nhà" aria-label="Ẩn / Hiện nhãn tòa nhà">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+      <?= svg_icon('tag', '', 16) ?>
     </button>
     <button type="button" class="ctrl-btn" id="btn-auto-rotate" title="Tự động xoay 360°" aria-label="Tự động xoay 360°">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+      <?= svg_icon('rotate-cw', '', 16) ?>
     </button>
     <button type="button" class="ctrl-btn" id="btn-reset-view" title="Đặt lại góc nhìn mặc định (phím 0)" aria-label="Đặt lại góc nhìn mặc định">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      <?= svg_icon('rotate-ccw', '', 16) ?>
     </button>
   </div>
 
@@ -70,15 +70,15 @@ require __DIR__ . '/../layouts/header.php';
     <button type="button" class="preset-btn" data-preset="gate" title="Bay tới Cổng chính QNU">Cổng QNU</button>
     <div class="preset-sep"></div>
     <button type="button" class="preset-btn preset-icon active" data-theme="day" title="Ánh sáng ban ngày">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      <?= svg_icon('sun', '', 14) ?>
       <span>Sáng</span>
     </button>
     <button type="button" class="preset-btn preset-icon" data-theme="sunset" title="Ánh sáng hoàng hôn">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>
+      <?= svg_icon('sunset', '', 14) ?>
       <span>Chiều</span>
     </button>
     <button type="button" class="preset-btn preset-icon" data-theme="night" title="Chế độ ban đêm có đèn">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <?= svg_icon('moon', '', 14) ?>
       <span>Đêm</span>
     </button>
   </div>
@@ -91,7 +91,7 @@ require __DIR__ . '/../layouts/header.php';
       <span class="chip" id="panel-type">Khu vực</span>
       <h2 id="panel-title">Thông tin tòa nhà</h2>
     </div>
-    <button class="icon-btn" id="panel-close" aria-label="Đóng">✕</button>
+    <button class="icon-btn" id="panel-close" aria-label="Đóng"><?= svg_icon('x', '', 16) ?></button>
   </div>
 
   <div class="panel-body">
@@ -123,10 +123,10 @@ require __DIR__ . '/../layouts/header.php';
           <h3 style="font-size:13.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0">
             <?php
               echo match ($userRole) {
-                  'NV_TIEP_NHAN' => '📥 Phản ánh &amp; An ninh tại tòa nhà',
-                  'NV_SU_CO'     => '🔧 Sự cố được phân công tại tòa nhà',
-                  'NV_AN_NINH'   => '🎥 Yêu cầu camera được giao tại tòa nhà',
-                  default        => '🗃️ Danh sách nghiệp vụ tại tòa nhà',
+                  'NV_TIEP_NHAN' => svg_icon('inbox', '', 15) . ' Phản ánh &amp; An ninh tại tòa nhà',
+                  'NV_SU_CO'     => svg_icon('wrench', '', 15) . ' Sự cố được phân công tại tòa nhà',
+                  'NV_AN_NINH'   => svg_icon('video', '', 15) . ' Yêu cầu camera được giao tại tòa nhà',
+                  default        => svg_icon('archive', '', 15) . ' Danh sách nghiệp vụ tại tòa nhà',
               };
             ?>
           </h3>
@@ -176,37 +176,37 @@ require __DIR__ . '/../layouts/header.php';
         <h3 style="font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:12px">Bạn cần hệ thống hỗ trợ về</h3>
         <div style="display:flex;flex-direction:column;gap:10px">
           <button type="button" class="support-option-btn" data-target="suco">
-            <span class="support-ico suco">🔧</span>
+            <span class="support-ico suco"><?= svg_icon('wrench', '', 20) ?></span>
             <span class="support-text">
               <strong>Phản ánh sự cố tiện ích</strong>
               <small>Điện, nước, máy chiếu, thiết bị, cơ sở vật chất</small>
             </span>
-            <span class="support-arrow">→</span>
+            <span class="support-arrow"><?= svg_icon('arrow-right', '', 16) ?></span>
           </button>
 
           <button type="button" class="support-option-btn" data-target="timdo">
-            <span class="support-ico timdo">🎒</span>
+            <span class="support-ico timdo"><?= svg_icon('backpack', '', 20) ?></span>
             <span class="support-text">
               <strong>Tìm đồ &amp; Trả đồ thất lạc</strong>
               <small>Đăng tin báo mất hoặc nhặt được tài sản</small>
             </span>
-            <span class="support-arrow">→</span>
+            <span class="support-arrow"><?= svg_icon('arrow-right', '', 16) ?></span>
           </button>
 
           <button type="button" class="support-option-btn" data-target="camera">
-            <span class="support-ico camera">📹</span>
+            <span class="support-ico camera"><?= svg_icon('video', '', 20) ?></span>
             <span class="support-text">
               <strong>Kiểm tra camera &amp; An ninh</strong>
               <small>Gửi yêu cầu trích xuất camera theo khung giờ</small>
             </span>
-            <span class="support-arrow">→</span>
+            <span class="support-arrow"><?= svg_icon('arrow-right', '', 16) ?></span>
           </button>
         </div>
       </div>
 
       <?php if (!isLoggedIn()): ?>
         <div style="margin-top:20px;padding:13px 15px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;font-size:13px;color:#1e40af;line-height:1.5">
-          ℹ️ Bạn chưa đăng nhập. Khi chọn chức năng, hệ thống sẽ chuyển đến trang <b>Đăng nhập / Đăng ký</b> và giữ nguyên tòa nhà bạn vừa chọn.
+          <?= svg_icon('info', '', 15) ?> Bạn chưa đăng nhập. Khi chọn chức năng, hệ thống sẽ chuyển đến trang <b>Đăng nhập / Đăng ký</b> và giữ nguyên tòa nhà bạn vừa chọn.
         </div>
       <?php endif; ?>
     <?php endif; ?>

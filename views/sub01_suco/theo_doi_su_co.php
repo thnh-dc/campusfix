@@ -18,7 +18,7 @@ require __DIR__ . '/../layouts/header.php';
   <div class="card">
     <div class="detail-header-bar">
       <div>
-        <a href="index.php?c=suco&a=theodoi" class="btn btn-ghost btn-sm" style="margin-bottom:8px">← Quay lại danh sách sự cố</a>
+        <a href="index.php?c=suco&a=theodoi" class="btn btn-ghost btn-sm" style="margin-bottom:8px"><?= svg_icon('arrow-left', '', 14) ?> Quay lại danh sách sự cố</a>
         <h2 style="margin:4px 0 0">Chi tiết phản ánh #<?= (int)$selectedItem['MaPhanAnh'] ?> – <?= e($selectedItem['TieuDe']) ?></h2>
       </div>
       <div style="display:flex;gap:8px;align-items:center">
@@ -51,14 +51,14 @@ require __DIR__ . '/../layouts/header.php';
       <div><?= nl2br(e($selectedItem['NoiDung'])) ?></div>
       <?php if (!empty($selectedItem['AnhTruoc'])): ?>
         <div style="margin-top:12px">
-          <a href="<?= e($selectedItem['AnhTruoc']) ?>" target="_blank" style="color:var(--primary);font-weight:600;font-size:13px">🖼️ Xem ảnh hiện trường trước xử lý</a>
+          <a href="<?= e($selectedItem['AnhTruoc']) ?>" target="_blank" style="color:var(--primary);font-weight:600;font-size:13px"><?= svg_icon('image', '', 15) ?> Xem ảnh hiện trường trước xử lý</a>
           <img src="<?= e($selectedItem['AnhTruoc']) ?>" alt="Ảnh trước xử lý" class="detail-evidence-img">
         </div>
       <?php endif; ?>
     </div>
 
     <?php if (!empty($selectedItem['LyDoTuChoi'])): ?>
-      <div class="alert alert-err">⚠️ <b>Lý do từ chối:</b> <?= e($selectedItem['LyDoTuChoi']) ?></div>
+      <div class="alert alert-err"><?= svg_icon('alert-triangle', '', 16) ?> <b>Lý do từ chối:</b> <?= e($selectedItem['LyDoTuChoi']) ?></div>
     <?php endif; ?>
 
     <?php if (!empty($selectedItem['NoiDungXuLy']) || !empty($selectedItem['AnhSau'])): ?>
@@ -69,7 +69,7 @@ require __DIR__ . '/../layouts/header.php';
         <?php endif; ?>
         <?php if (!empty($selectedItem['AnhSau'])): ?>
           <div style="margin-top:12px">
-            <a href="<?= e($selectedItem['AnhSau']) ?>" target="_blank" style="color:#15803d;font-weight:600;font-size:13px">✅ Xem ảnh sau khi khắc phục</a>
+            <a href="<?= e($selectedItem['AnhSau']) ?>" target="_blank" style="color:#15803d;font-weight:600;font-size:13px"><?= svg_icon('check-circle', '', 15) ?> Xem ảnh sau khi khắc phục</a>
             <img src="<?= e($selectedItem['AnhSau']) ?>" alt="Ảnh sau xử lý" class="detail-evidence-img">
           </div>
         <?php endif; ?>
@@ -80,7 +80,7 @@ require __DIR__ . '/../layouts/header.php';
 <?php else: ?>
   <!-- MÀN HÌNH DANH SÁCH TRƯỚC -->
   <div class="card">
-    <h2>📋 Theo dõi &amp; Tra cứu lịch sử phản ánh sự cố</h2>
+    <h2><?= svg_icon('clipboard-list', '', 20) ?> Theo dõi &amp; Tra cứu lịch sử phản ánh sự cố</h2>
     <form method="GET" class="filter-bar">
       <input type="hidden" name="c" value="suco">
       <input type="hidden" name="a" value="theodoi">
@@ -137,7 +137,7 @@ require __DIR__ . '/../layouts/header.php';
               <td><?= statusBadge($r['TrangThai']) ?></td>
               <td><small><?= date('d/m/Y H:i', strtotime($r['NgayGui'])) ?></small></td>
               <td style="text-align:right">
-                <a href="index.php?c=suco&a=theodoi&id=<?= (int)$r['MaPhanAnh'] ?>" class="btn btn-ghost btn-sm">Xem chi tiết →</a>
+                <a href="index.php?c=suco&a=theodoi&id=<?= (int)$r['MaPhanAnh'] ?>" class="btn btn-ghost btn-sm">Xem chi tiết <?= svg_icon('arrow-right', '', 13) ?></a>
               </td>
             </tr>
           <?php endforeach; endif; ?>

@@ -3,7 +3,7 @@ $pageTitle = 'Quản lý tài khoản & Phân quyền (UC4-01 -> UC4-04)';
 require __DIR__ . '/../layouts/header.php';
 ?>
 <div class="card">
-  <h3>➕ Tạo tài khoản mới (Mật khẩu mặc định: 123456)</h3>
+  <h3><?= svg_icon('user-plus', '', 17) ?> Tạo tài khoản mới (Mật khẩu mặc định: 123456)</h3>
   <form method="POST" class="std-form">
     <input type="hidden" name="action" value="taomoi">
     <div class="grid-4">
@@ -27,7 +27,7 @@ require __DIR__ . '/../layouts/header.php';
 </div>
 
 <div class="card">
-  <h2>👥 Danh sách tài khoản & Phân quyền hệ thống</h2>
+  <h2><?= svg_icon('users', '', 20) ?> Danh sách tài khoản & Phân quyền hệ thống</h2>
   <div class="table-wrap">
     <table class="tbl">
       <thead>
